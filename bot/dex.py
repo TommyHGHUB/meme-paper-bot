@@ -68,3 +68,26 @@ def pairs_for_tokens(addresses):
             if token not in best or liq > ((best[token].get("liquidity") or {}).get("usd") or 0):
                 best[token] = p
     return best
+
+
+RUG_DANGER_WORDS = ("mint authority", "freeze authority", "top 10 holders", "single holder", "copycat", "rugged")
+
+
+def rugcheck(token: str, cache: dict, now: int):
+    """Free public RugCheck summary. Returns (ok, note). Cached 6h. Fails open if the API is down."""
+    hit = cache.get(token)
+    if hit and now - hit["ts"] < 6 * 3600:
+        return hit["ok"], hit["note"]
+    url = f"https://api.rugcheck.xyz/v1/tokens/{token}/report/summary"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "paper-sim/1.0", "Accept": "application/json"})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            data = json.loads(r.read().decode("utf-8"))
+    except Exception as e:  # noqa: BLE001
+        print(f"[rugcheck] {token[:8]} failed ({e})")
+        return True, "rug check unavailable"
+    bad = [x.get("name", "") for x in data.get("risks") or []
+           if x.get("level") == "danger" or any(w in x.get("name", "").lower() for w in RUG_DANGER_WORDS)]
+    ok, note = (False, "rug check: " + ", ".join(bad)[:80]) if bad else (True, f"rug check ok ({data.get('score_normalised', '?')}/100 risk)")
+    cache[token] = {"ts": now, "ok": ok, "note": note}
+    return ok, note

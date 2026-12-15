@@ -8,13 +8,15 @@ import json
 import os
 import random
 
-from . import config
+from . import config, dex
 from .data import DATA
 from .strategies import STRATEGIES
 
 STATE = os.path.join(DATA, "state.json")
 TRADES = os.path.join(DATA, "trades.csv")
 EQUITY = os.path.join(DATA, "equity.csv")
+RUGCACHE = os.path.join(DATA, "rugcheck.json")
+RUGCHECK = True  # set False in offline tests
 CONTROL = "X Random Control"
 TRADE_FIELDS = ["closed", "bot", "sym", "token", "pair", "opened", "hold_min", "fraction",
                 "entry_price", "exit_price", "qty", "cost_usd", "proceeds_usd", "pnl_usd", "pnl_pct",
@@ -64,10 +66,21 @@ def equity(bot, latest):
     return total
 
 
+_TOP_LIQ = {}
+
+
+def _load_json(path):
+    if os.path.exists(path):
+        with open(path) as f:
+            return json.load(f)
+    return {}
+
+
 def safe(r):
-    """Filters every bot shares: enough liquidity, not a fragile pool, not mid pump-and-dump."""
+    """Filters every bot shares: enough liquidity, not a fragile pool, not mid pump-and-dump, not a copycat."""
     return (r["liq"] >= config.MIN_LIQUIDITY and r["mcap"] > 0
-            and r["liq"] / r["mcap"] >= config.MIN_LIQ_TO_MCAP and r["pc_h24"] < config.MAX_PUMP_24H)
+            and r["liq"] / r["mcap"] >= config.MIN_LIQ_TO_MCAP and r["pc_h24"] < config.MAX_PUMP_24H
+            and r["liq"] >= _TOP_LIQ.get(r["sym"].upper(), 0))
 
 
 def size_factor(hist):
@@ -125,6 +138,13 @@ def run(rows, hist, now):
     h6 = sorted(r["pc_h6"] for r in liquid) or [0]
     breadth = h6[len(h6) // 2]  # median 6h move of the 40 most liquid memes
     ctx = {"now": now, "hist": hist, "rows": rows, "breadth": breadth, "risk_on": breadth > 0}
+    top_liq = {}
+    for r in rows:  # copycat filter: same ticker as a bigger coin
+        top_liq[r["sym"].upper()] = max(top_liq.get(r["sym"].upper(), 0), r["liq"])
+    global _TOP_LIQ
+    _TOP_LIQ = top_liq
+    rug_cache = _load_json(RUGCACHE)
+    rug_cache = {k: v for k, v in rug_cache.items() if now - v["ts"] < 6 * 3600}
     rng = random.Random(now)
     strat = {s.NAME: s for s in STRATEGIES}
 
@@ -202,6 +222,12 @@ def run(rows, hist, now):
                 usd = size * size_factor(hist.get(r["pair"], []))
                 if usd < 5 or bot["cash"] < usd:
                     continue
+                if RUGCHECK:
+                    ok, note = dex.rugcheck(r["token"], rug_cache, now)
+                    if not ok:
+                        print(f"[{name}] skipped {r['sym']}: {note}")
+                        continue
+                    sig = (sig[0] + " · " + note, sig[1])
                 bot["cash"] -= usd
                 bot["orders"].append({"side": "buy", "pair": r["pair"], "sym": r["sym"], "usd": usd, "reason": sig[0],
                                       "meta": sig[1], "decided": now, "signal_price": r["price"]})
@@ -210,6 +236,8 @@ def run(rows, hist, now):
 
     eq = {name: round(equity(bot, latest), 2) for name, bot in st["bots"].items()}
     _append(EQUITY, ["ts"] + bot_names(), {"ts": now, **eq})
+    with open(RUGCACHE, "w") as f:
+        json.dump(rug_cache, f)
     st["last_run"] = now
     st["breadth"] = round(ctx["breadth"], 2)
     save_state(st)

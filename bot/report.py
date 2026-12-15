@@ -206,7 +206,7 @@ def write_live(st, now, n_pairs, universe_size):
              else "Locked (wk 3-6)" if nowdt < LOCK_TO else "Finished")
     live = {"updated": now, "phase": phase, "pairs": n_pairs, "universe": universe_size,
             "start": config.TEST_START, "lock_from": LOCK_FROM.strftime("%Y-%m-%d"), "lock_to": LOCK_TO.strftime("%Y-%m-%d"),
-            "start_balance": C.START_BALANCE, "fee": C.FEE_PER_SIDE, "bots": bots, "positions": positions,
+            "start_balance": C.START_BALANCE, "breadth": st.get("breadth", 0), "fee": C.FEE_PER_SIDE, "bots": bots, "positions": positions,
             "orders": orders, "trades": trades[-500:], "total_trades": len(trades)}
     os.makedirs(os.path.join(ROOT, "docs"), exist_ok=True)
     with open(os.path.join(ROOT, "docs", "live.json"), "w") as f:

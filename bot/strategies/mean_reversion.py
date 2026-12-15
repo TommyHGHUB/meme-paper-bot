@@ -1,24 +1,28 @@
-"""F: Big Meme Mean Reversion. Large liquid memes only: buy a sharp 24h drop that has paused."""
+"""F: Rubber Band. Buy mid-size coins after a hard down day once selling stops, for a bounce. Works in falling markets too."""
 from .common import row_ago, standard_exits, gain
 
-NAME = "F Big Meme Mean Reversion"
-MAX_POSITIONS = 2
+NAME = "F Bounce Back"
+MAX_POSITIONS = 3
+
+# Research: in crypto, smaller and less liquid coins tend to reverse after big daily moves
+# (yesterday's losers beat yesterday's winners), while the largest coins show momentum.
 
 
 def should_enter(r, ctx):
-    if not (r["liq"] >= 2e6 and r["mcap"] >= 100e6 and r["age_h"] >= 720):
+    if not (100_000 <= r["liq"] <= 1_500_000 and r["age_h"] >= 48 and r["mcap"] >= 1e6):
         return None
-    if not (r["pc_h24"] <= -15 and r["pc_h1"] >= 0):
+    if not (-45 <= r["pc_h24"] <= -20 and r["pc_h1"] >= 0 and r["pc_m5"] >= 0):
         return None
     prev = row_ago(ctx["hist"].get(r["pair"], []), 60, ctx["now"])
     if prev and r["s_h1"] > prev["s_h1"]:
         return None  # selling still rising
-    before = r["price"] / (1 + r["pc_h24"] / 100)
-    return (f"{r['pc_h24']:.0f}% in 24h, drop paused", {"target": min(r["price"] + (before - r["price"]) / 2, r["price"] * 1.12)})
+    if prev and r["liq"] < prev["liq"] * 0.9:
+        return None  # liquidity leaving: could be a slow rug
+    return (f"{r['pc_h24']:.0f}% in 24h, selling has stopped, liquidity steady", {})
 
 
 def should_exit(pos, r, ctx):
-    if r["price"] >= pos["meta"]["target"]:
-        return f"bounce target {gain(pos, r['price']):+.0%}", 1.0
-    reason = standard_exits(pos, r, ctx["now"], sl=0.10, max_hold_min=48 * 60)
+    if r["liq"] < pos["entry_liq"] * 0.8:
+        return f"liquidity leaving {gain(pos, r['price']):+.0%}", 1.0
+    reason = standard_exits(pos, r, ctx["now"], tp=0.15, sl=0.12, max_hold_min=24 * 60)
     return (reason, 1.0) if reason else None

@@ -188,12 +188,12 @@ const $ = s => document.querySelector(s);
 const COLORS = ['#8fd8ff','#5fe0a3','#c9a7ff','#f2c46d','#ff9b7a','#e58fd0','#6b7682'];
 const RAW = 'https://raw.githubusercontent.com/TommyHGHUB/meme-paper-bot/main/docs/live.json';
 const CREW = {
-  A:{code:'STAMPEDE', plain:'Jumps on whichever coins have the most trading right now and are still going up. Follows the herd.'},
+  A:{code:'STAMPEDE', plain:'Jumps on whichever coins have the most trading right now and are still going up. Follows the herd, and only when the market is rising.'},
   B:{code:'PHOENIX', plain:'Buys young coins that crashed hard but are starting to climb back. Betting on a comeback.'},
   C:{code:'SLINGSHOT', plain:'Waits for a coin that pumped to pull back, then buys when it starts rising again.'},
-  D:{code:'JAILBREAK', plain:'Watches coins stuck in a tight price range and buys the moment one breaks out with big volume.'},
-  E:{code:'HEATSEEKER', plain:'Buys when far more people are buying a coin than selling it.'},
-  F:{code:'RUBBER BAND', plain:'Only trades big, well-known meme coins. Buys after a sharp drop, expecting a bounce.'},
+  D:{code:'JAILBREAK', plain:'Watches coins stuck in a tight price range and buys the moment one breaks out with big volume. Rising market only.'},
+  E:{code:'HEATSEEKER', plain:'Buys when far more people are buying a coin than selling it, and skips coins that look faked. Rising market only.'},
+  F:{code:'RUBBER BAND', plain:'Buys mid-size coins after a hard down day, once the selling stops, for a bounce. Built to work when the market is falling.'},
   X:{code:'COIN FLIP', plain:'Buys random coins. Pure luck. Every other bot has to beat this one.'}};
 const crew = b => CREW[b.id] || {code:b.name, plain:''};
 const codeOf = name => (CREW[name[0]] || {code:name}).code;
@@ -209,6 +209,7 @@ const GLOSS = {
   unreal:['Unrealised','Profit or loss on coins still held, if they were sold now (after costs). It isn\'t locked in until the bot sells.'],
   winrate:['Win rate','The share of trades that made money. A bot can win often and still lose overall if its losses are bigger than its wins.'],
   stop:['Stop and target','The stop is the price where the bot cuts its loss. The target is where it takes profit.'],
+  mood:['Market mood','The typical 6-hour price move of the 40 biggest meme coins. When it is rising, the follow-the-trend bots (Stampede, Jailbreak, Heatseeker) are allowed to buy. When it is falling they sit in cash, and the bounce bots carry the desk.'],
   phase:['Phases','Weeks 1 and 2 are warm-up, when tweaks are allowed. Weeks 3 to 6 are locked with no changes, and only they count toward the final verdict.']};
 const tip = (k, label) => `<span class="tip" data-t="${k}">${label}</span>`;
 let D = null, filter = 'all', openRows = new Set();
@@ -282,7 +283,7 @@ function render() {
   const upnl = D.positions.reduce((s, p) => s + p.upnl, 0);
 
   $('#strip').innerHTML = `<span><em>Fake money</em> · real prices</span><span>Phase · ${esc(D.phase)}</span>
-    <span>Watching ${D.pairs} pairs</span><span>Locked ${D.lock_from.slice(5)} → ${D.lock_to.slice(5)}</span>`;
+    <span>Market mood · <b class="${cls(D.breadth||0)}" style="font-weight:500">${(D.breadth||0) > 0 ? 'rising' : 'falling'}</b> ${tip('mood','?')}</span><span>Watching ${D.pairs} pairs</span><span>Locked ${D.lock_from.slice(5)} → ${D.lock_to.slice(5)}</span>`;
 
   const s0 = Date.parse(D.start+'T00:00:00Z')/1000, s1 = Date.parse(D.lock_to+'T00:00:00Z')/1000, lk = Date.parse(D.lock_from+'T00:00:00Z')/1000;
   const nowS = Date.now()/1000, day = Math.max(0, Math.floor((nowS - s0)/86400) + 1), days = Math.round((s1-s0)/86400);

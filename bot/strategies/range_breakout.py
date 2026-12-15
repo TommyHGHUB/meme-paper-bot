@@ -1,4 +1,4 @@
-"""D: Range Breakout. Buy a break above a tight 2-4h range on 3x volume."""
+"""D: Range Breakout. Buy a break above a tight 2-4h range on 3x volume. Rising market only."""
 from .common import window, max_price, min_price, standard_exits, gain
 
 NAME = "D Range Breakout"
@@ -6,7 +6,7 @@ MAX_POSITIONS = 3
 
 
 def should_enter(r, ctx):
-    if not (r["liq"] >= 200_000 and r["age_h"] >= 24):
+    if not ctx["risk_on"] or not (r["liq"] >= 200_000 and r["age_h"] >= 24):
         return None
     hist, now = ctx["hist"].get(r["pair"], []), ctx["now"]
     rng = window(hist, 180, 10, now)

@@ -1,4 +1,4 @@
-"""E: Buy Pressure. Buy when buyers clearly outnumber sellers on real size and rising volume."""
+"""E: Buy Pressure. Buy when buyers clearly outnumber sellers on real size and rising volume. Skips likely wash trading. Rising market only."""
 from .common import ratio, standard_exits
 
 NAME = "E Buy Pressure"
@@ -8,6 +8,10 @@ MAX_POSITIONS = 3
 def should_enter(r, ctx):
     if not (r["liq"] >= 150_000 and 1e6 <= r["mcap"] <= 100e6 and r["age_h"] >= 12):
         return None
+    if not ctx["risk_on"]:
+        return None
+    if r["vol_h1"] > 5 * r["vol_h6"] / 6 and abs(r["pc_h1"]) < 5:
+        return None  # huge volume but price barely moving: classic wash-trading sign
     h1, m5 = ratio(r["b_h1"], r["s_h1"]), ratio(r["b_m5"], r["s_m5"])
     txns = r["b_h1"] + r["s_h1"]
     if h1 >= 1.5 and m5 >= 1.5 and r["vol_h1"] >= 2 * r["vol_h6"] / 6 \

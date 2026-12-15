@@ -1,4 +1,4 @@
-"""A: Volume Leader. Money follows volume: buy a top-3 token by 1h volume that is still rising."""
+"""A: Volume Leader. Money follows volume: buy a top-3 token by 1h volume that is still rising. Liquid coins only, rising market only."""
 from .common import standard_exits, window, min_price
 
 NAME = "A Volume Leader"
@@ -6,7 +6,7 @@ MAX_POSITIONS = 2
 
 
 def eligible(r):
-    return r["liq"] >= 150_000 and r["age_h"] >= 24 and 1e6 <= r["mcap"] <= 200e6
+    return r["liq"] >= 300_000 and r["age_h"] >= 24 and 1e6 <= r["mcap"] <= 200e6
 
 
 def ranks(ctx):
@@ -18,6 +18,8 @@ def ranks(ctx):
 
 
 def should_enter(r, ctx):
+    if not ctx["risk_on"]:
+        return None  # momentum only works when the meme market is rising
     if not eligible(r) or ranks(ctx).get(r["pair"], 99) > 3:
         return None
     if not (r["pc_h1"] > 5 and r["pc_m5"] > 0 and r["b_h1"] > r["s_h1"]):

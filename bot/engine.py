@@ -64,6 +64,23 @@ def equity(bot, latest):
     return total
 
 
+def safe(r):
+    """Filters every bot shares: enough liquidity, not a fragile pool, not mid pump-and-dump."""
+    return (r["liq"] >= config.MIN_LIQUIDITY and r["mcap"] > 0
+            and r["liq"] / r["mcap"] >= config.MIN_LIQ_TO_MCAP and r["pc_h24"] < config.MAX_PUMP_24H)
+
+
+def size_factor(hist):
+    """Smaller positions in wilder coins (std dev of ~10-minute returns over the last 6 hours)."""
+    px = [h["price"] for h in hist[-36:] if h["price"] > 0]
+    if len(px) < 6:
+        return 0.5
+    rets = [px[i] / px[i - 1] - 1 for i in range(1, len(px))]
+    m = sum(rets) / len(rets)
+    vol = (sum((x - m) ** 2 for x in rets) / len(rets)) ** 0.5
+    return max(config.MIN_SIZE_FACTOR, min(1.0, config.TARGET_VOL_10M / vol)) if vol else 1.0
+
+
 def _close(name, bot, pair, fraction, r, reason, now, rug=False):
     p = bot["positions"][pair]
     qty = p["qty"] * fraction
@@ -89,6 +106,9 @@ def _close(name, bot, pair, fraction, r, reason, now, rug=False):
         "peak_pct": round((p["peak"] / p["entry_price"] - 1) * 100, 1),
         "entry_reason": p["reason"], "exit_reason": reason})
     if fraction >= 0.999:
+        bot["streak"] = bot.get("streak", 0) + 1 if proceeds < cost else 0
+        if bot["streak"] >= config.LOSS_STREAK:
+            bot["pause_until"], bot["streak"] = now + config.LOSS_STREAK_PAUSE, 0
         del bot["positions"][pair]
         bot["cooldown"][p["token"]] = now
     else:
@@ -101,7 +121,10 @@ def _close(name, bot, pair, fraction, r, reason, now, rug=False):
 def run(rows, hist, now):
     st = load_state()
     latest = {r["pair"]: r for r in rows}
-    ctx = {"now": now, "hist": hist, "rows": rows}
+    liquid = sorted(rows, key=lambda r: r["liq"], reverse=True)[:40]
+    h6 = sorted(r["pc_h6"] for r in liquid) or [0]
+    breadth = h6[len(h6) // 2]  # median 6h move of the 40 most liquid memes
+    ctx = {"now": now, "hist": hist, "rows": rows, "breadth": breadth, "risk_on": breadth > 0}
     rng = random.Random(now)
     strat = {s.NAME: s for s in STRATEGIES}
 
@@ -152,15 +175,20 @@ def run(rows, hist, now):
         # 3. entries
         selling = {o["pair"] for o in bot["orders"]}
         cap = config.MAX_OPEN_POSITIONS if name == CONTROL else min(config.MAX_OPEN_POSITIONS, strat[name].MAX_POSITIONS)
-        size = equity(bot, latest) * config.MAX_POSITION_PCT
-        candidates = [r for r in rows if r["liq"] >= config.MIN_LIQUIDITY]
+        eq_now = equity(bot, latest)
+        day = now // 86400
+        if bot.get("day") != day:
+            bot["day"], bot["day_start"] = day, eq_now
+        paused = eq_now < bot["day_start"] * (1 - config.DAILY_LOSS_LIMIT) or now < bot.get("pause_until", 0)
+        size = eq_now * config.MAX_POSITION_PCT
+        candidates = [] if paused else [r for r in rows if safe(r)]
         if name == CONTROL:
             # random picks from tokens the strategies could trade, about 1 in 6 checks
             pool = [r for r in candidates if r["liq"] >= 75_000 and r["age_h"] >= 6]
             candidates = [rng.choice(pool)] if pool and rng.random() < 0.17 else []
         for r in candidates:
             open_n = len(bot["positions"]) + sum(1 for o in bot["orders"] if o["side"] == "buy")
-            if open_n >= cap or bot["cash"] < size or size < 5:
+            if open_n >= cap or bot["cash"] < size * config.MIN_SIZE_FACTOR or size < 5:
                 break
             if r["pair"] in bot["positions"] or r["pair"] in selling:
                 continue
@@ -171,8 +199,11 @@ def run(rows, hist, now):
             else:
                 sig = strat[name].should_enter(r, ctx)
             if sig:
-                bot["cash"] -= size
-                bot["orders"].append({"side": "buy", "pair": r["pair"], "sym": r["sym"], "usd": size, "reason": sig[0],
+                usd = size * size_factor(hist.get(r["pair"], []))
+                if usd < 5 or bot["cash"] < usd:
+                    continue
+                bot["cash"] -= usd
+                bot["orders"].append({"side": "buy", "pair": r["pair"], "sym": r["sym"], "usd": usd, "reason": sig[0],
                                       "meta": sig[1], "decided": now, "signal_price": r["price"]})
 
         bot["cooldown"] = {t: ts for t, ts in bot["cooldown"].items() if now - ts < config.COOLDOWN_SECONDS}
@@ -180,5 +211,6 @@ def run(rows, hist, now):
     eq = {name: round(equity(bot, latest), 2) for name, bot in st["bots"].items()}
     _append(EQUITY, ["ts"] + bot_names(), {"ts": now, **eq})
     st["last_run"] = now
+    st["breadth"] = round(ctx["breadth"], 2)
     save_state(st)
     return st, eq

@@ -41,3 +41,12 @@ PASS_MAX_DRAWDOWN_PCT = 35.0
 # Big, liquid meme coins found via search (for the mean-reversion bot).
 BIG_MEME_QUERIES = ["bonk", "wif", "popcat", "fartcoin", "pengu", "trump",
                     "mew", "giga", "moodeng", "pnut", "spx", "useless"]
+
+# Risk rules shared by every bot (control included, so the comparison stays fair)
+MIN_LIQ_TO_MCAP = 0.02        # pool must hold 2%+ of market cap, else too easy to dump on
+MAX_PUMP_24H = 300            # skip coins up 300%+ in 24h: pump-and-dump territory
+TARGET_VOL_10M = 0.04         # volatility-scaled sizing: full size only for calmer coins
+MIN_SIZE_FACTOR = 0.3
+DAILY_LOSS_LIMIT = 0.06       # bot stops opening trades for the day after -6% from day start
+LOSS_STREAK = 4               # after 4 losses in a row ...
+LOSS_STREAK_PAUSE = 2 * 3600  # ... pause new entries for 2 hours

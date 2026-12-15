@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#06080b">
 <title>Night Desk · paper trading</title>
+<meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -148,6 +149,7 @@ footer{margin:26px 4px 0;font-size:11.5px;color:var(--faint);line-height:1.6;fon
 <script>
 const $ = s => document.querySelector(s);
 const COLORS = ['#8fd8ff','#5fe0a3','#c9a7ff','#f2c46d','#ff9b7a','#e58fd0','#6b7682'];
+const RAW = 'https://raw.githubusercontent.com/TommyHGHUB/meme-paper-bot/main/docs/live.json';
 let D = null, filter = 'all', openRows = new Set();
 
 const usd = (v, sign) => (sign && v > 0 ? '+' : v < 0 ? '−' : '') + '$' + Math.abs(v).toLocaleString('en-IE',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -162,7 +164,8 @@ const colorOf = name => COLORS[D.bots.findIndex(b => b.name === name)] || '#888'
 
 async function load() {
   try {
-    const r = await fetch('live.json?t=' + Date.now(), {cache:'no-store'});
+    let r = await fetch(RAW + '?t=' + Date.now(), {cache:'no-store'}).catch(() => null);
+    if (!r || !r.ok) r = await fetch('live.json?t=' + Date.now(), {cache:'no-store'});
     if (!r.ok) throw new Error(r.status);
     const next = await r.json();
     const changed = !D || next.updated !== D.updated;

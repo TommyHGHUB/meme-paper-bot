@@ -70,7 +70,7 @@ def pairs_for_tokens(addresses):
     return best
 
 
-RUG_DANGER_WORDS = ("mint authority", "freeze authority", "top 10 holders", "single holder", "copycat", "rugged")
+RUG_DANGER_WORDS = ("mint authority", "freeze authority", "rugged")  # plus anything RugCheck rates "danger"
 
 
 def rugcheck(token: str, cache: dict, now: int):

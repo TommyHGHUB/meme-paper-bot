@@ -68,7 +68,7 @@ def take_snapshot(now=None):
     meta_path = os.path.join(DATA, "meta.json")
     meta = json.load(open(meta_path)) if os.path.exists(meta_path) else {}
     if now - meta.get("last_search", 0) >= 3600:  # big-meme search about hourly
-        new |= dex.search_big_memes(config.BIG_MEME_QUERIES, 2_000_000)
+        new |= dex.search_big_memes(config.BIG_MEME_QUERIES, config.DISCOVERY_MIN_LIQ)
         meta["last_search"] = now
         with open(meta_path, "w") as f:
             json.dump(meta, f)

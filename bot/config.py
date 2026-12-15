@@ -40,7 +40,10 @@ PASS_MAX_DRAWDOWN_PCT = 35.0
 
 # Big, liquid meme coins found via search (for the mean-reversion bot).
 BIG_MEME_QUERIES = ["bonk", "wif", "popcat", "fartcoin", "pengu", "trump",
-                    "mew", "giga", "moodeng", "pnut", "spx", "useless"]
+                    "mew", "giga", "moodeng", "pnut", "spx", "useless",
+                    "dog", "cat", "pepe", "frog", "inu", "ai", "moon", "elon",
+                    "meme", "pump", "sol", "baby", "chill", "goat", "hippo", "penguin"]
+DISCOVERY_MIN_LIQ = 100_000   # search finds coins with at least this much liquidity
 
 # Risk rules shared by every bot (control included, so the comparison stays fair)
 MIN_LIQ_TO_MCAP = 0.02        # pool must hold 2%+ of market cap, else too easy to dump on

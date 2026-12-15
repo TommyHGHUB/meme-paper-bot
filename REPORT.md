@@ -2,7 +2,7 @@
 
 **FAKE MONEY ONLY.** No wallet, no exchange, no real trades. Prices are real (DexScreener).
 
-Updated: Tue 15 Dec 2026 21:04 UTC · Phase: **Not started** · Tracking 42 pairs (52 tokens)
+Updated: Tue 15 Dec 2026 21:25 UTC · Phase: **Not started** · Tracking 47 pairs (58 tokens)
 
 Costs counted on every trade: 1% fee each way, 0.5-6% slippage each way by liquidity, rugs = -100%.
 
@@ -15,7 +15,7 @@ Costs counted on every trade: 1% fee each way, 0.5-6% slippage each way by liqui
 | C Dip on Runner | $1,000.00 | +0.0% | 0 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 0.0% |
 | D Range Breakout | $1,000.00 | +0.0% | 0 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 0.0% |
 | E Buy Pressure | $1,000.00 | +0.0% | 0 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 0.0% |
-| F Big Meme Mean Reversion | $1,000.00 | +0.0% | 0 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 0.0% |
+| F Bounce Back | $1,000.00 | +0.0% | 0 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 0.0% |
 | X Random Control | $1,000.00 | +0.0% | 0 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 0.0% |
 
 All 7 bots combined: $7,000.00 from $7,000 (+0.0%).

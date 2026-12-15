@@ -1,0 +1,43 @@
+"""Settings for the paper-trading simulator. Fake money only."""
+
+START_BALANCE = 1000.0       # fake USD per bot
+MAX_POSITION_PCT = 0.10      # max 10% of equity per position
+MAX_OPEN_POSITIONS = 5       # per bot (strategies may set a lower cap)
+COOLDOWN_SECONDS = 6 * 3600  # no re-entry on the same token for 6 hours
+MIN_LIQUIDITY = 20_000       # never trade below this
+
+FEE_PER_SIDE = 0.01          # 1% per buy and per sell
+
+
+def slippage(liquidity_usd: float) -> float:
+    """Slippage per side, by pool liquidity."""
+    if liquidity_usd > 1_000_000:
+        return 0.005
+    if liquidity_usd > 250_000:
+        return 0.015
+    if liquidity_usd > 50_000:
+        return 0.03
+    return 0.06
+
+
+RUG_LIQUIDITY_DROP = 0.80    # liquidity down 80%+ from entry = rug, position worth 0
+RUG_MISSING_SECONDS = 30 * 60  # token missing from the feed 30+ minutes = rug
+
+HISTORY_HOURS = 80           # how much snapshot history strategies can see
+UNIVERSE_CAP = 250           # max tokens tracked
+UNIVERSE_DROP_AFTER = 24 * 3600  # drop tokens that stayed below MIN_LIQUIDITY this long
+
+# Test calendar (UTC dates). Weeks 1-2 tuning allowed, weeks 3-6 locked.
+TEST_START = "2026-12-16"
+TUNING_DAYS = 14
+LOCKED_DAYS = 28
+
+# Pass bar, judged on trades closed in the locked window only.
+PASS_MIN_TRADES = 50
+PASS_BEAT_CONTROL_PCT = 10.0   # must beat control by 10% of starting balance
+PASS_MIN_PROFITABLE_WEEKS = 3  # out of the 4 locked weeks
+PASS_MAX_DRAWDOWN_PCT = 35.0
+
+# Big, liquid meme coins found via search (for the mean-reversion bot).
+BIG_MEME_QUERIES = ["bonk", "wif", "popcat", "fartcoin", "pengu", "trump",
+                    "mew", "giga", "moodeng", "pnut", "spx", "useless"]

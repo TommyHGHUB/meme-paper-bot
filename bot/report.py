@@ -147,3 +147,67 @@ def write(st, now, n_pairs, universe_size):
 
     with open(os.path.join(ROOT, "REPORT.md"), "w") as f:
         f.write("\n".join(L) + "\n")
+
+
+def _num(v):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return v
+
+
+def _downsample(points, n=300):
+    if len(points) <= n:
+        return points
+    step = len(points) / n
+    out = [points[int(i * step)] for i in range(n)]
+    out[-1] = points[-1]
+    return out
+
+
+def write_live(st, now, n_pairs, universe_size):
+    """docs/live.json: everything the dashboard shows."""
+    import json
+    from . import config as C
+    from .engine import sell_value
+    from .strategies import STRATEGIES
+    trades = [{k: _num(v) for k, v in t.items()} for t in _read(TRADES)]
+    eq = _read(EQUITY)
+    names = bot_names()
+    desc = {s.NAME: (s.__doc__ or "").strip().split(". ", 1)[-1] for s in STRATEGIES}
+    desc[CONTROL] = "Random picks with the same sizing and costs. The luck baseline every bot must beat."
+    bots = []
+    for n in names:
+        tr = [t for t in trades if t["bot"] == n]
+        curve = [float(r[n]) for r in eq if r.get(n)]
+        s = stats([{k: str(v) for k, v in t.items()} for t in tr], curve)
+        b = st["bots"][n]
+        bal = curve[-1] if curve else C.START_BALANCE
+        bots.append({"name": n, "id": n[0], "desc": desc.get(n, ""), "balance": bal, "cash": b["cash"],
+                     "ret": (bal / C.START_BALANCE - 1) * 100, "open": len(b["positions"]),
+                     "pending": len(b["orders"]), **s,
+                     "curve": _downsample([[int(r["ts"]), float(r[n])] for r in eq if r.get(n)])})
+    positions = []
+    for n in names:
+        for pair, p in st["bots"][n]["positions"].items():
+            value = sell_value(p["qty"], p["last_price"], p["last_liq"])
+            positions.append({"bot": n, "sym": p["sym"], "token": p["token"], "pair": pair, "opened": p["opened"],
+                              "entry_price": p["entry_price"], "last_price": p["last_price"],
+                              "move_pct": (p["last_price"] / p["entry_price"] - 1) * 100,
+                              "peak_pct": (p["peak"] / p["entry_price"] - 1) * 100,
+                              "stake": p["cost"], "value": value, "upnl": value - p["cost"],
+                              "entry_liq": p["entry_liq"], "liq": p["last_liq"], "entry_mcap": p.get("entry_mcap", 0),
+                              "fees_in": p.get("fee_in", 0), "slip_in": p.get("slip_in", 0),
+                              "reason": p["reason"], "meta": {k: v for k, v in p["meta"].items() if isinstance(v, (int, float))}})
+    orders = [{"bot": n, **{k: o.get(k) for k in ("side", "pair", "sym", "usd", "reason", "fraction")}}
+              for n in names for o in st["bots"][n]["orders"]]
+    nowdt = _t(now)
+    phase = ("Pre-start" if nowdt < START else "Tuning (wk 1-2)" if nowdt < LOCK_FROM
+             else "Locked (wk 3-6)" if nowdt < LOCK_TO else "Finished")
+    live = {"updated": now, "phase": phase, "pairs": n_pairs, "universe": universe_size,
+            "start": config.TEST_START, "lock_from": LOCK_FROM.strftime("%Y-%m-%d"), "lock_to": LOCK_TO.strftime("%Y-%m-%d"),
+            "start_balance": C.START_BALANCE, "fee": C.FEE_PER_SIDE, "bots": bots, "positions": positions,
+            "orders": orders, "trades": trades[-500:], "total_trades": len(trades)}
+    os.makedirs(os.path.join(ROOT, "docs"), exist_ok=True)
+    with open(os.path.join(ROOT, "docs", "live.json"), "w") as f:
+        json.dump(live, f, separators=(",", ":"))

@@ -16,8 +16,10 @@ STATE = os.path.join(DATA, "state.json")
 TRADES = os.path.join(DATA, "trades.csv")
 EQUITY = os.path.join(DATA, "equity.csv")
 CONTROL = "X Random Control"
-TRADE_FIELDS = ["closed", "bot", "sym", "token", "opened", "entry_price", "exit_price",
-                "cost_usd", "proceeds_usd", "pnl_usd", "pnl_pct", "costs_usd", "entry_reason", "exit_reason"]
+TRADE_FIELDS = ["closed", "bot", "sym", "token", "pair", "opened", "hold_min", "fraction",
+                "entry_price", "exit_price", "qty", "cost_usd", "proceeds_usd", "pnl_usd", "pnl_pct",
+                "fees_usd", "slippage_usd", "costs_usd", "entry_liq", "exit_liq", "signal_price", "entry_mcap", "peak_pct",
+                "entry_reason", "exit_reason"]
 
 
 def bot_names():
@@ -67,25 +69,33 @@ def _close(name, bot, pair, fraction, r, reason, now, rug=False):
     qty = p["qty"] * fraction
     cost = p["cost"] * fraction
     if rug:
-        price, proceeds = 0.0, 0.0
+        price, proceeds, fee_out, slip_out, exit_liq = 0.0, 0.0, 0.0, 0.0, (r["liq"] if r else 0)
     else:
-        price = r["price"]
+        price, exit_liq = r["price"], r["liq"]
         proceeds = sell_value(qty, price, r["liq"])
+        fee_out = qty * price * config.FEE_PER_SIDE
+        slip_out = qty * price * config.slippage(r["liq"])
     bot["cash"] += proceeds
-    gross = qty * price
-    costs = (cost - qty * p["entry_price"]) + (gross - proceeds)
+    fee_in, slip_in = p.get("fee_in", 0) * fraction, p.get("slip_in", 0) * fraction
+    fees, slips = fee_in + fee_out, slip_in + slip_out
     _append(TRADES, TRADE_FIELDS, {
-        "closed": now, "bot": name, "sym": p["sym"], "token": p["token"], "opened": p["opened"],
-        "entry_price": p["entry_price"], "exit_price": price, "cost_usd": round(cost, 2),
+        "closed": now, "bot": name, "sym": p["sym"], "token": p["token"], "pair": pair, "opened": p["opened"],
+        "hold_min": round((now - p["opened"]) / 60), "fraction": round(fraction, 2),
+        "entry_price": p["entry_price"], "exit_price": price, "qty": qty, "cost_usd": round(cost, 2),
         "proceeds_usd": round(proceeds, 2), "pnl_usd": round(proceeds - cost, 2),
         "pnl_pct": round((proceeds / cost - 1) * 100, 2) if cost else 0,
-        "costs_usd": round(costs, 2), "entry_reason": p["reason"], "exit_reason": reason})
+        "fees_usd": round(fees, 2), "slippage_usd": round(slips, 2), "costs_usd": round(fees + slips, 2),
+        "entry_liq": p["entry_liq"], "exit_liq": exit_liq, "signal_price": p.get("signal_price") or "", "entry_mcap": p.get("entry_mcap", 0),
+        "peak_pct": round((p["peak"] / p["entry_price"] - 1) * 100, 1),
+        "entry_reason": p["reason"], "exit_reason": reason})
     if fraction >= 0.999:
         del bot["positions"][pair]
         bot["cooldown"][p["token"]] = now
     else:
         p["qty"] -= qty
         p["cost"] -= cost
+        p["fee_in"] = p.get("fee_in", 0) - fee_in
+        p["slip_in"] = p.get("slip_in", 0) - slip_in
 
 
 def run(rows, hist, now):
@@ -104,8 +114,12 @@ def run(rows, hist, now):
                 if not r or r["liq"] < config.MIN_LIQUIDITY or r["price"] <= 0:
                     bot["cash"] += o["usd"]  # cancelled
                     continue
-                eff = r["price"] * (1 + config.FEE_PER_SIDE + config.slippage(r["liq"]))
+                slip = config.slippage(r["liq"])
+                eff = r["price"] * (1 + config.FEE_PER_SIDE + slip)
                 bot["positions"][o["pair"]] = {
+                    "fee_in": o["usd"] * config.FEE_PER_SIDE / (1 + config.FEE_PER_SIDE + slip),
+                    "slip_in": o["usd"] * slip / (1 + config.FEE_PER_SIDE + slip),
+                    "entry_mcap": r["mcap"], "decided": o.get("decided", now), "signal_price": o.get("signal_price"),
                     "token": r["token"], "sym": r["sym"], "qty": o["usd"] / eff, "cost": o["usd"],
                     "entry_price": r["price"], "entry_liq": r["liq"], "opened": now, "peak": r["price"],
                     "last_price": r["price"], "last_liq": r["liq"], "last_seen": now,
@@ -158,7 +172,8 @@ def run(rows, hist, now):
                 sig = strat[name].should_enter(r, ctx)
             if sig:
                 bot["cash"] -= size
-                bot["orders"].append({"side": "buy", "pair": r["pair"], "usd": size, "reason": sig[0], "meta": sig[1]})
+                bot["orders"].append({"side": "buy", "pair": r["pair"], "sym": r["sym"], "usd": size, "reason": sig[0],
+                                      "meta": sig[1], "decided": now, "signal_price": r["price"]})
 
         bot["cooldown"] = {t: ts for t, ts in bot["cooldown"].items() if now - ts < config.COOLDOWN_SECONDS}
 

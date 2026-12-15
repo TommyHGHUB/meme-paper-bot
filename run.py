@@ -16,7 +16,9 @@ def main():
         return
     hist = data.load_history(now)
     st, eq = engine.run(rows, hist, now)
-    report.write(st, now, len(rows), len(data.load_universe()))
+    u = len(data.load_universe())
+    report.write(st, now, len(rows), u)
+    report.write_live(st, now, len(rows), u)
     print("Equity:", eq)
 
 

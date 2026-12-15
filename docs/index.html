@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#06080b">
 <title>Night Desk · paper trading</title>
 <meta name="robots" content="noindex">
+<meta name="description" content="Night Desk: a paper-trading dashboard where seven meme coin bots trade fake money on real prices.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -56,7 +57,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 @media(min-width:760px){.kpis{grid-template-columns:repeat(6,1fr)}}
 
 h2{font-size:11px;font-family:var(--mono);font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);
-  margin:22px 4px 10px;display:flex;justify-content:space-between;align-items:baseline}
+  margin:22px 4px 10px;display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;align-items:baseline}
 h2 small{font-size:10px;letter-spacing:.06em;text-transform:none;color:var(--faint)}
 
 /* bots */
@@ -111,6 +112,29 @@ h2 small{font-size:10px;letter-spacing:.06em;text-transform:none;color:var(--fai
 .tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;padding:2px 6px;border-radius:5px;border:1px solid var(--line);color:var(--dim)}
 .tag.rug{color:var(--down);border-color:rgba(255,111,111,.35)}
 .tag.pend{color:var(--warn);border-color:rgba(242,196,109,.35)}
+
+.tip{border-bottom:1px dotted rgba(143,216,255,.55);cursor:help}
+.sheet{position:fixed;left:12px;right:12px;bottom:max(14px,env(safe-area-inset-bottom));z-index:9;max-width:520px;margin:0 auto;
+  padding:16px 18px;transform:translateY(140%);transition:transform .25s ease}
+.sheet.on{transform:none}
+.sheet b{display:block;font-size:15px;margin-bottom:6px;color:var(--ice)}
+.sheet p{font-size:14px;line-height:1.5;color:var(--ink)}
+.sheet small{display:block;margin-top:10px;font-family:var(--mono);font-size:10px;color:var(--faint)}
+.guide{padding:14px 16px;margin-bottom:12px}
+.guide summary{cursor:pointer;font-weight:600;font-size:14px;list-style:none;display:flex;justify-content:space-between}
+.guide summary::after{content:"+";font-family:var(--mono);color:var(--ice)}
+.guide[open] summary::after{content:"−"}
+.guide ol{margin:10px 0 0 18px;font-size:13.5px;line-height:1.55;color:var(--dim)}
+.guide li{margin:6px 0}.guide li b{color:var(--ink);font-weight:600}
+.progress{padding:14px 16px;margin-bottom:12px}
+.progress .t{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px}
+.progress .t span{color:var(--dim);font-family:var(--mono);font-size:11px}
+.track{height:6px;border-radius:3px;background:rgba(255,255,255,.06);position:relative;overflow:hidden}
+.track i{position:absolute;top:0;bottom:0;left:0;background:linear-gradient(90deg,var(--ice),#5fe0a3)}
+.track u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--warn);text-decoration:none}
+.progress p{font-size:12.5px;color:var(--dim);margin-top:8px;line-height:1.45}
+.code{font-weight:800;letter-spacing:.12em;font-size:15px}
+.say{font-size:13px;margin:8px 0 2px;line-height:1.45}
 footer{margin:26px 4px 0;font-size:11.5px;color:var(--faint);line-height:1.6;font-family:var(--mono)}
 .fade{animation:fade .5s ease}
 @keyframes fade{from{opacity:.4}to{opacity:1}}
@@ -124,18 +148,30 @@ footer{margin:26px 4px 0;font-size:11.5px;color:var(--faint);line-height:1.6;fon
   </header>
   <div class="strip" id="strip"></div>
 
+  <div class="glass progress" id="progress"></div>
+  <details class="glass guide">
+    <summary>How to read this desk</summary>
+    <ol>
+      <li><b>Every bot starts with $1,000 of fake money</b> and trades real meme coins at real prices. Nothing is actually bought.</li>
+      <li><b>Coin Flip is the luck bot.</b> It buys random coins. A bot is only any good if it ends up clearly ahead of Coin Flip.</li>
+      <li><b>Costs are real:</b> every buy and sell pays a <span class="tip" data-t="fee">fee</span> and <span class="tip" data-t="slippage">slippage</span>. That's why most bots drift down.</li>
+      <li><b>Tap any trade</b> to see why the bot bought, why it sold, and where the money went. Tap any dotted word for a plain explanation.</li>
+      <li><b>Weeks 1 and 2 are warm-up.</b> Only weeks 3 to 6 decide which bots pass.</li>
+    </ol>
+  </details>
+
   <section class="kpis" id="kpis"></section>
 
-  <h2>Equity <small>every bot · $1,000 fake start</small></h2>
+  <h2>Who's winning <small>fake balance over time · dashed = Coin Flip</small></h2>
   <div class="glass chart"><svg id="chart" preserveAspectRatio="none"></svg><div class="legend" id="legend"></div></div>
 
-  <h2>Bots <small>tap one to filter trades</small></h2>
+  <h2>The crew <small>tap a bot to see only its trades</small></h2>
   <section class="bots" id="bots"></section>
 
-  <h2>Open positions <small id="opencount"></small></h2>
+  <h2>Holding right now <small id="opencount"></small></h2>
   <div class="glass list" id="positions"></div>
 
-  <h2>Trade tape <small id="tradecount"></small></h2>
+  <h2>Every trade <small id="tradecount"></small></h2>
   <div class="chips" id="chips"></div>
   <div class="glass list" id="trades"></div>
 
@@ -144,12 +180,37 @@ footer{margin:26px 4px 0;font-size:11.5px;color:var(--faint);line-height:1.6;fon
     Costs on every trade: 1% fee each way, 0.5–6% slippage each way by liquidity. A token whose liquidity drops 80%
     or vanishes counts as a rug: −100%. Only weeks 3–6 count for the verdict.
   </footer>
+<div class="glass sheet" id="sheet"><b id="sheetT"></b><p id="sheetP"></p><small>tap anywhere to close</small></div>
 </div>
 
 <script>
 const $ = s => document.querySelector(s);
 const COLORS = ['#8fd8ff','#5fe0a3','#c9a7ff','#f2c46d','#ff9b7a','#e58fd0','#6b7682'];
 const RAW = 'https://raw.githubusercontent.com/TommyHGHUB/meme-paper-bot/main/docs/live.json';
+const CREW = {
+  A:{code:'STAMPEDE', plain:'Jumps on whichever coins have the most trading right now and are still going up. Follows the herd.'},
+  B:{code:'PHOENIX', plain:'Buys young coins that crashed hard but are starting to climb back. Betting on a comeback.'},
+  C:{code:'SLINGSHOT', plain:'Waits for a coin that pumped to pull back, then buys when it starts rising again.'},
+  D:{code:'JAILBREAK', plain:'Watches coins stuck in a tight price range and buys the moment one breaks out with big volume.'},
+  E:{code:'HEATSEEKER', plain:'Buys when far more people are buying a coin than selling it.'},
+  F:{code:'RUBBER BAND', plain:'Only trades big, well-known meme coins. Buys after a sharp drop, expecting a bounce.'},
+  X:{code:'COIN FLIP', plain:'Buys random coins. Pure luck. Every other bot has to beat this one.'}};
+const crew = b => CREW[b.id] || {code:b.name, plain:''};
+const codeOf = name => (CREW[name[0]] || {code:name}).code;
+const GLOSS = {
+  fee:['Fee','What the trading app charges every time you buy or sell. Here it is 1% each way, so 2% of every trade is gone before it starts.'],
+  slippage:['Slippage','You never get the exact price on screen. Small coins have little money in them, so your own order pushes the price against you. Here it costs 0.5% to 6% each way depending on the coin.'],
+  drawdown:['Worst dip','The biggest drop from the bot\'s best balance to its lowest point after. A bot at $1,100 that falls to $880 had a 20% worst dip. Big dips mean a scary ride even if it ends up.'],
+  liquidity:['Liquidity','How much money sits in the coin\'s trading pool. More liquidity means you can buy and sell without moving the price. When it suddenly vanishes, that is usually a rug pull.'],
+  mcap:['Market cap','Price times every coin that exists. A rough size of the coin: $1M is tiny, $1B is big.'],
+  rug:['Rug pull','The people behind a coin pull out all the money and the price goes to nearly zero. The desk counts any held coin whose liquidity falls 80% as a total loss.'],
+  control:['Coin Flip (control)','A bot that buys at random. If a strategy can\'t beat random picks, its results are just luck.'],
+  delay:['Signal vs fill','The price when the bot decided to buy, compared with the price it actually got 10 minutes later. Real bots also lose a bit to delay.'],
+  unreal:['Unrealised','Profit or loss on coins still held, if they were sold now (after costs). It isn\'t locked in until the bot sells.'],
+  winrate:['Win rate','The share of trades that made money. A bot can win often and still lose overall if its losses are bigger than its wins.'],
+  stop:['Stop and target','The stop is the price where the bot cuts its loss. The target is where it takes profit.'],
+  phase:['Phases','Weeks 1 and 2 are warm-up, when tweaks are allowed. Weeks 3 to 6 are locked with no changes, and only they count toward the final verdict.']};
+const tip = (k, label) => `<span class="tip" data-t="${k}">${label}</span>`;
 let D = null, filter = 'all', openRows = new Set();
 
 const usd = (v, sign) => (sign && v > 0 ? '+' : v < 0 ? '−' : '') + '$' + Math.abs(v).toLocaleString('en-IE',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -209,13 +270,13 @@ function chart() {
   });
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svg.innerHTML = out;
-  $('#legend').innerHTML = D.bots.map((b, i) => `<span><i style="background:${COLORS[i]}"></i>${esc(b.name)}</span>`).join('');
+  $('#legend').innerHTML = D.bots.map((b, i) => `<span><i style="background:${COLORS[i]}"></i>${crew(b).code}</span>`).join('');
 }
 
 function render() {
   const ctrl = D.bots.find(b => b.id === 'X');
   const strats = D.bots.filter(b => b.id !== 'X');
-  const best = [...strats].sort((a, b) => b.balance - a.balance)[0];
+  const best = D.total_trades || D.positions.length ? [...strats].sort((a, b) => b.balance - a.balance)[0] : null;
   const total = D.bots.reduce((s, b) => s + b.balance, 0), start = D.start_balance * D.bots.length;
   const costs = D.bots.reduce((s, b) => s + b.costs, 0), rugs = D.bots.reduce((s, b) => s + b.rugs, 0);
   const upnl = D.positions.reduce((s, p) => s + p.upnl, 0);
@@ -223,25 +284,40 @@ function render() {
   $('#strip').innerHTML = `<span><em>Fake money</em> · real prices</span><span>Phase · ${esc(D.phase)}</span>
     <span>Watching ${D.pairs} pairs</span><span>Locked ${D.lock_from.slice(5)} → ${D.lock_to.slice(5)}</span>`;
 
+  const s0 = Date.parse(D.start+'T00:00:00Z')/1000, s1 = Date.parse(D.lock_to+'T00:00:00Z')/1000, lk = Date.parse(D.lock_from+'T00:00:00Z')/1000;
+  const nowS = Date.now()/1000, day = Math.max(0, Math.floor((nowS - s0)/86400) + 1), days = Math.round((s1-s0)/86400);
+  const prog = Math.max(0, Math.min(100, (nowS - s0)/(s1 - s0)*100)), lockAt = (lk - s0)/(s1 - s0)*100;
+  const beating = strats.filter(b => b.balance > ctrl.balance).length;
+  const msg = nowS < s0 ? 'The test starts tomorrow. Bots are warming up on live prices.'
+    : nowS < lk ? `Warm-up: results don't count yet. ${beating} of 6 bots are ahead of Coin Flip so far.`
+    : nowS < s1 ? `Locked: no changes allowed. ${beating} of 6 bots are ahead of Coin Flip.` : 'Test finished. Check the verdict in the report.';
+  $('#progress').innerHTML = `<div class="t"><b>${nowS < s0 ? 'Starting soon' : 'Day ' + Math.min(day, days) + ' of ' + days}</b><span>${tip('phase', esc(D.phase))}</span></div>
+    <div class="track"><i style="width:${prog}%"></i><u style="left:${lockAt}%"></u></div><p>${msg}</p>`;
+
   $('#kpis').innerHTML = [
-    ['All bots', usd(total), `<span class="${cls(total-start)}">${pct((total/start-1)*100)}</span> of ${usd(start)}`],
-    ['Leader', best ? best.id + ' ' + usd(best.balance) : '—', best ? `<span class="${cls(best.balance-ctrl.balance)}">${usd(best.balance-ctrl.balance,1)}</span> vs control` : ''],
-    ['Control', usd(ctrl.balance), `<span class="${cls(ctrl.ret)}">${pct(ctrl.ret)}</span> luck baseline`],
-    ['Open', D.positions.length, `<span class="${cls(upnl)}">${usd(upnl,1)}</span> unrealised`],
-    ['Trades', D.total_trades, `${D.orders.length} order${D.orders.length===1?'':'s'} queued`],
-    ['Costs paid', usd(costs), `${rugs} rug${rugs===1?'':'s'} hit`],
+    ['All bots together', usd(total), `<span class="${cls(total-start)}">${pct((total/start-1)*100)}</span> from ${usd(start)}`],
+    ['Top bot', best ? crew(best).code : '—', best ? `<span class="${cls(best.balance-ctrl.balance)}">${usd(best.balance-ctrl.balance,1)}</span> vs ${tip('control','Coin Flip')}` : 'no trades yet'],
+    ['Coin Flip (luck)', usd(ctrl.balance), `<span class="${cls(ctrl.ret)}">${pct(ctrl.ret)}</span> the bar to beat`],
+    ['Holding now', D.positions.length + ' coins', `<span class="${cls(upnl)}">${usd(upnl,1)}</span> ${tip('unreal','if sold now')}`],
+    ['Trades done', D.total_trades, `${D.orders.length} waiting to fill`],
+    ['Lost to costs', usd(costs), `${tip('fee','fees')} + ${tip('slippage','slippage')} · ${rugs} ${tip('rug', rugs===1?'rug':'rugs')}`],
   ].map(([l, v, s]) => `<div class="glass kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
 
   $('#bots').innerHTML = D.bots.map((b, i) => `
     <div class="glass bot ${filter===b.name?'on':''}" data-bot="${esc(b.name)}">
-      <div class="top"><div class="badge ${b.id==='X'?'x':''}">${b.id}</div><div class="nm">${esc(b.name.slice(2))}</div>
+      <div class="top"><div class="badge ${b.id==='X'?'x':''}" style="color:${COLORS[i]}">${b.id}</div><div class="nm"><div class="code">${crew(b).code}</div>
+        <div class="faint mono" style="font-size:10px;letter-spacing:.06em;margin-top:2px">${esc(b.name.slice(2))}</div></div>
         <div><div class="bal">${usd(b.balance)}</div><div class="ret ${cls(b.ret)}">${pct(b.ret)}</div></div></div>
-      <div class="ds">${esc(b.desc)}</div>
+      <div class="ds">${esc(crew(b).plain)}</div>
+      <div class="say">${b.id==='X' ? (b.trades ? `Luck alone has ${b.ret>=0?'made':'lost'} <b class="${cls(b.ret)}">${usd(Math.abs(b.balance-D.start_balance))}</b> so far.` : 'Hasn\'t traded yet.')
+        : !b.trades && !b.open ? '<span class="dim">Waiting for its setup. Hasn\'t traded yet.</span>'
+        : b.balance > ctrl.balance ? `<b class="up">Beating Coin Flip</b> by ${usd(b.balance-ctrl.balance)}`
+        : b.balance < ctrl.balance ? `<b class="down">Losing to Coin Flip</b> by ${usd(ctrl.balance-b.balance)}` : 'Level with Coin Flip'}</div>
       ${spark(b.curve, COLORS[i])}
       <div class="mini">
-        <div><span>Trades</span>${b.trades}</div><div><span>Win</span>${b.trades ? b.win.toFixed(0)+'%' : '—'}</div>
-        <div><span>vs ctrl</span><b class="${cls(b.balance-ctrl.balance)}" style="font-weight:500">${b.id==='X'?'—':usd(b.balance-ctrl.balance,1)}</b></div>
-        <div><span>Drawdown</span>${b.dd.toFixed(1)}%</div>
+        <div><span>Trades</span>${b.trades}</div><div><span>${tip('winrate','Won')}</span>${b.trades ? b.win.toFixed(0)+'%' : '—'}</div>
+        <div><span>Paid costs</span>${usd(b.costs)}</div>
+        <div><span>${tip('drawdown','Worst dip')}</span>${b.dd.toFixed(1)}%</div>
       </div>
     </div>`).join('');
   document.querySelectorAll('.bot').forEach(el => el.onclick = () => { filter = filter === el.dataset.bot ? 'all' : el.dataset.bot; render(); });
@@ -254,27 +330,27 @@ function render() {
   const now = Date.now()/1000;
   $('#positions').innerHTML = (pend.map(o => `
       <div class="row"><div class="a"><span class="tag pend">${o.side==='buy'?'BUYING':'SELLING'}</span><span class="sym">${esc(o.sym||'')}</span>
-        <span class="who">${esc(o.bot)}</span><div class="pl">${o.usd?usd(o.usd):''}<small>fills next run</small></div></div>
+        <span class="who">${codeOf(o.bot)}</span><div class="pl">${o.usd?usd(o.usd):''}<small>fills in ~10 min</small></div></div>
         <div class="why">${esc(o.reason)}</div></div>`).join('') +
     pos.map(p => {
       const key = 'p' + p.bot + p.pair, m = p.meta || {};
       const st = m.stop, tg = m.target;
       return `<div class="row ${openRows.has(key)?'open':''}" data-key="${esc(key)}">
-        <div class="a"><span class="sym">${esc(p.sym)}</span><span class="who">${esc(p.bot)} · ${dur((now-p.opened)/60)}</span>
-          <div class="pl ${cls(p.upnl)}">${usd(p.upnl,1)}<small>${pct(p.move_pct)} price</small></div></div>
-        <div class="why"><b>Why it bought:</b> ${esc(p.reason)}</div>
+        <div class="a"><span class="sym">${esc(p.sym)}</span><span class="who">${codeOf(p.bot)} · held ${dur((now-p.opened)/60)}</span>
+          <div class="pl ${cls(p.upnl)}">${usd(p.upnl,1)}<small>${tip('unreal','if sold now')}</small></div></div>
+        <div class="why">Put in ${usd(p.stake)}. Price is ${pct(p.move_pct)} since it bought. <b>Why it bought:</b> ${esc(p.reason)}</div>
         <div class="det"><div class="grid">
           <div><span>Opened</span>${when(p.opened)}</div><div><span>Stake</span>${usd(p.stake)}</div>
           <div><span>Worth now (after exit costs)</span>${usd(p.value)}</div><div><span>Best so far</span><b class="up" style="font-weight:500">${pct(p.peak_pct)}</b></div>
           <div><span>Entry price</span>$${px(p.entry_price)}</div><div><span>Last price</span>$${px(p.last_price)}</div>
-          <div><span>Stop</span>${st?'$'+px(st):'rule-based'}</div><div><span>Target</span>${tg?'$'+px(tg):'rule-based'}</div>
-          <div><span>Fees paid in</span>${usd(p.fees_in)}</div><div><span>Slippage in</span>${usd(p.slip_in)}</div>
-          <div><span>Liquidity</span>$${big(p.entry_liq)} → $${big(p.liq)}</div><div><span>Mkt cap at entry</span>$${big(p.entry_mcap)}</div>
+          <div><span>${tip('stop','Cut loss at')}</span>${st?'$'+px(st):'set % below entry'}</div><div><span>${tip('stop','Take profit at')}</span>${tg?'$'+px(tg):'set % above entry'}</div>
+          <div><span>${tip('fee','Fee paid')}</span>${usd(p.fees_in)}</div><div><span>${tip('slippage','Slippage paid')}</span>${usd(p.slip_in)}</div>
+          <div><span>${tip('liquidity','Liquidity')}</span>$${big(p.entry_liq)} → $${big(p.liq)}</div><div><span>${tip('mcap','Coin size')}</span>$${big(p.entry_mcap)}</div>
         </div><a href="https://dexscreener.com/solana/${esc(p.pair)}" target="_blank" rel="noopener">Chart on DexScreener ↗</a></div>
       </div>`; }).join('')) || `<div class="empty">No open positions. Some bots need 3 to 6 hours of price history before they can trade.</div>`;
 
   const ids = ['all', ...D.bots.map(b => b.name), 'wins', 'losses', 'rugs'];
-  $('#chips').innerHTML = ids.map(x => `<button class="chip ${filter===x?'on':''}" data-f="${esc(x)}">${x==='all'?'All':x.length>2&&x[1]===' '?x[0]:x[0].toUpperCase()+x.slice(1)}</button>`).join('');
+  $('#chips').innerHTML = ids.map(x => `<button class="chip ${filter===x?'on':''}" data-f="${esc(x)}">${x==='all'?'All':x.length>2&&x[1]===' '?codeOf(x):x[0].toUpperCase()+x.slice(1)}</button>`).join('');
   document.querySelectorAll('.chip').forEach(el => el.onclick = () => { filter = el.dataset.f; render(); });
 
   let tr = [...D.trades].reverse();
@@ -289,18 +365,19 @@ function render() {
     const pk = Math.max(t.peak_pct || 0, 0), w = Math.min(100, Math.abs(t.pnl_pct));
     return `<div class="row ${openRows.has(key)?'open':''}" data-key="${esc(key)}">
       <div class="a"><span class="sym">${esc(t.sym)}</span>${rug?'<span class="tag rug">RUG</span>':''}${t.fraction<1?'<span class="tag">PARTIAL</span>':''}
-        <span class="who">${esc(t.bot)} · ${dur(t.hold_min)}</span>
+        <span class="who">${codeOf(t.bot)} · ${dur(t.hold_min)}</span>
         <div class="pl ${cls(t.pnl_usd)}">${usd(t.pnl_usd,1)}<small>${pct(t.pnl_pct)}</small></div></div>
-      <div class="why"><b>In:</b> ${esc(t.entry_reason)}<br><b>Out:</b> ${esc(t.exit_reason)}</div>
+      <div class="why">Put in ${usd(t.cost_usd)}, got back ${usd(t.proceeds_usd)}${rug?' (rugged)':''}. ${usd(t.costs_usd)} went on costs.<br>
+        <b>Bought because:</b> ${esc(t.entry_reason)}<br><b>Sold because:</b> ${esc(t.exit_reason)}</div>
       <div class="bar"><i style="left:0;width:${w}%;background:${t.pnl_usd>0?'var(--up)':'var(--down)'};opacity:.7"></i></div>
       <div class="det"><div class="grid">
         <div><span>Opened</span>${when(t.opened)}</div><div><span>Closed</span>${when(t.closed)}</div>
-        <div><span>Held</span>${dur(t.hold_min)}</div><div><span>Best move while held</span><b class="up" style="font-weight:500">${pct(pk)}</b></div>
-        <div><span>Signal price</span>${t.signal_price?'$'+px(t.signal_price):'—'}</div><div><span>Filled at</span>$${px(t.entry_price)}${delay!==null?` <span style="display:inline;color:${delay>0?'var(--down)':'var(--up)'}">${pct(delay)}</span>`:''}</div>
+        <div><span>Held</span>${dur(t.hold_min)}</div><div><span>Highest it got while held</span><b class="up" style="font-weight:500">${pct(pk)}</b></div>
+        <div><span>${tip('delay','Price when it decided')}</span>${t.signal_price?'$'+px(t.signal_price):'—'}</div><div><span>${tip('delay','Price it got')}</span>$${px(t.entry_price)}${delay!==null?` <span style="display:inline;color:${delay>0?'var(--down)':'var(--up)'}">${pct(delay)}</span>`:''}</div>
         <div><span>Exit price</span>${rug?'<b class="down" style="font-weight:500">0 (rug)</b>':'$'+px(t.exit_price)}</div><div><span>Tokens</span>${big(t.qty)}</div>
         <div><span>Stake</span>${usd(t.cost_usd)}</div><div><span>Got back</span>${usd(t.proceeds_usd)}</div>
-        <div><span>Fees</span>${usd(t.fees_usd)}</div><div><span>Slippage</span>${usd(t.slippage_usd)}</div>
-        <div><span>Liquidity in → out</span>$${big(t.entry_liq)} → $${big(t.exit_liq)}</div><div><span>Mkt cap at entry</span>$${big(t.entry_mcap)}</div>
+        <div><span>${tip('fee','Fees')}</span>${usd(t.fees_usd)}</div><div><span>${tip('slippage','Slippage')}</span>${usd(t.slippage_usd)}</div>
+        <div><span>${tip('liquidity','Liquidity in → out')}</span>$${big(t.entry_liq)} → $${big(t.exit_liq)}</div><div><span>${tip('mcap','Coin size')}</span>$${big(t.entry_mcap)}</div>
         <div><span>Costs as % of stake</span>${t.cost_usd?(t.costs_usd/t.cost_usd*100).toFixed(1)+'%':'—'}</div><div><span>Net result</span><b class="${cls(t.pnl_usd)}" style="font-weight:500">${usd(t.pnl_usd,1)}</b></div>
       </div><a href="https://dexscreener.com/solana/${esc(t.pair)}" target="_blank" rel="noopener">Chart on DexScreener ↗</a></div>
     </div>`; }).join('') || `<div class="empty">No closed trades yet. Every trade will land here with its full breakdown.</div>`;
@@ -312,6 +389,11 @@ function render() {
   tick();
 }
 
+document.addEventListener('click', e => {
+  const t = e.target.closest('.tip'), sh = $('#sheet');
+  if (t && GLOSS[t.dataset.t]) { e.stopPropagation(); e.preventDefault(); $('#sheetT').textContent = GLOSS[t.dataset.t][0]; $('#sheetP').textContent = GLOSS[t.dataset.t][1]; sh.classList.add('on'); return; }
+  sh.classList.remove('on');
+}, true);
 window.addEventListener('resize', () => D && chart());
 load(); setInterval(load, 60000); setInterval(tick, 15000);
 </script>

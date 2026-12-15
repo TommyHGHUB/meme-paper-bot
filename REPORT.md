@@ -1,0 +1,41 @@
+# Meme coin paper-trading bot: live report
+
+**FAKE MONEY ONLY.** No wallet, no exchange, no real trades. Prices are real (DexScreener).
+
+Updated: Tue 15 Dec 2026 20:57 UTC · Phase: **Not started** · Tracking 40 pairs (50 tokens)
+
+Costs counted on every trade: 1% fee each way, 0.5-6% slippage each way by liquidity, rugs = -100%.
+
+## Bots now
+
+| Bot | Balance | Return | Open | Closed trades | Win rate | Net P&L | P&L without best trade | Costs paid | Rugs | Max drawdown |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| A Volume Leader | $1,000.00 | +0.0% | 0 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 0.0% |
+| B Survivor | $1,000.00 | +0.0% | 0 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 0.0% |
+| C Dip on Runner | $1,000.00 | +0.0% | 0 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 0.0% |
+| D Range Breakout | $1,000.00 | +0.0% | 0 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 0.0% |
+| E Buy Pressure | $1,000.00 | +0.0% | 0 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 0.0% |
+| F Big Meme Mean Reversion | $1,000.00 | +0.0% | 0 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 0.0% |
+| X Random Control | $1,000.00 | +0.0% | 0 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 0.0% |
+
+All 7 bots combined: $7,000.00 from $7,000 (+0.0%).
+
+## Weekly P&L (closed trades)
+
+No closed trades yet.
+
+## Verdict (locked weeks 3-6 only)
+
+Locked window: 30 Dec to 27 Jan 2027. A bot passes only if it meets every rule: 50+ trades, positive after costs, beats the control by 10% of starting balance, still positive without its best trade, profitable in 3 of 4 weeks, max drawdown under 35%.
+
+Not judged yet. Results before the locked window don't count.
+
+## Open positions
+
+None.
+
+## Last 25 closed trades
+
+None yet.
+
+Full trade log: `data/trades.csv`. Balance history: `data/equity.csv`.

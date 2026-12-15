@@ -1,0 +1,47 @@
+{
+ "bots": {
+  "A Volume Leader": {
+   "cash": 1000.0,
+   "cooldown": {},
+   "orders": [],
+   "positions": {}
+  },
+  "B Survivor": {
+   "cash": 1000.0,
+   "cooldown": {},
+   "orders": [],
+   "positions": {}
+  },
+  "C Dip on Runner": {
+   "cash": 1000.0,
+   "cooldown": {},
+   "orders": [],
+   "positions": {}
+  },
+  "D Range Breakout": {
+   "cash": 1000.0,
+   "cooldown": {},
+   "orders": [],
+   "positions": {}
+  },
+  "E Buy Pressure": {
+   "cash": 1000.0,
+   "cooldown": {},
+   "orders": [],
+   "positions": {}
+  },
+  "F Big Meme Mean Reversion": {
+   "cash": 1000.0,
+   "cooldown": {},
+   "orders": [],
+   "positions": {}
+  },
+  "X Random Control": {
+   "cash": 1000.0,
+   "cooldown": {},
+   "orders": [],
+   "positions": {}
+  }
+ },
+ "last_run": 1797368223
+}

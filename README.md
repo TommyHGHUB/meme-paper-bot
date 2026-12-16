@@ -11,7 +11,7 @@ Every 10 minutes GitHub Actions runs `run.py`:
 1. Takes a snapshot of ~250 Solana meme coin pairs (price, liquidity, volume, buys/sells) into `data/snapshots/`.
 2. Fills the orders the bots placed last run at *this* run's price (simulates delay).
 3. Applies costs: 1% fee each way, 0.5–6% slippage each way by liquidity. A token whose liquidity drops 80%+ (or vanishes for 30+ min) is a **rug: -100%**.
-4. Asks each strategy for exits and entries. Each bot starts with $1,000 fake, max 10% per position.
+4. Asks each strategy for exits and entries. Each bot starts with $1,000 fake, max 20% per position (scaled down to 6% for the wildest coins), at most 2-4 positions at once.
 5. Writes `REPORT.md`, `data/trades.csv` (every trade with reasons) and `data/equity.csv`.
 
 ## The bots
@@ -31,6 +31,7 @@ Rules live in `bot/strategies/`. Settings and the pass bar live in `bot/config.p
 ## Change log
 
 - 16 Dec 2026 (tuning window): zero trades overnight. Causes: (1) fake pools (fake "SOL"/"PEPE" with $2bn "liquidity", no trades) froze the market-mood reading at 0% so A/D/E never switched on, and beat real coins in the copycat check; (2) GitHub ran the job every 45-90 min, not every 10, so history-based rules (B/C/D/F) never had data; (3) only ~15 tradeable coins. Fixes: real-coin filter, mood switch at -2%, each job loops a cycle every 10 min, GeckoTerminal discovery of actively traded coins, entry thresholds loosened (same strategy logic), re-entry cooldown 6h -> 3h. 11:00: after 3h of 10-min data, A and F traded but B/C/D/E had 0 entries; loosened those four again (B age to 14 days + 25% dump, C runner +25%, D 1.7x volume, E 1.2x buy/sell).
+- 16 Dec 17:10 (Tommy asked for bigger bets): max position 10% -> 20% of balance for every bot including control; control max positions 5 -> 4; daily stop 6% -> 10% so one normal loss at the new size does not freeze a bot. Loss-streak pause, rug and fake-pool filters unchanged.
 
 ## Test plan
 

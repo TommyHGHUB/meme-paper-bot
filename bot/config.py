@@ -1,8 +1,8 @@
 """Settings for the paper-trading simulator. Fake money only."""
 
 START_BALANCE = 1000.0       # fake USD per bot
-MAX_POSITION_PCT = 0.10      # max 10% of equity per position
-MAX_OPEN_POSITIONS = 5       # per bot (strategies may set a lower cap)
+MAX_POSITION_PCT = 0.20      # max 20% of equity per position (raised from 10% on 16 Dec, Tommy)
+MAX_OPEN_POSITIONS = 4       # per bot (strategies set 2-3); 4 x 20% keeps 20%+ in cash
 COOLDOWN_SECONDS = 3 * 3600  # no re-entry on the same token for 3 hours
 MIN_LIQUIDITY = 20_000       # never trade below this
 
@@ -50,7 +50,7 @@ MIN_LIQ_TO_MCAP = 0.02        # pool must hold 2%+ of market cap, else too easy 
 MAX_PUMP_24H = 300            # skip coins up 300%+ in 24h: pump-and-dump territory
 TARGET_VOL_10M = 0.04         # volatility-scaled sizing: full size only for calmer coins
 MIN_SIZE_FACTOR = 0.3
-DAILY_LOSS_LIMIT = 0.06       # bot stops opening trades for the day after -6% from day start
+DAILY_LOSS_LIMIT = 0.10       # bot stops opening trades for the day after -10% from day start (was 6% at 10% sizing)
 LOSS_STREAK = 4               # after 4 losses in a row ...
 LOSS_STREAK_PAUSE = 2 * 3600  # ... pause new entries for 2 hours
 

@@ -53,23 +53,33 @@
    "cooldown": {},
    "day": 20803,
    "day_start": 1000.0,
-   "orders": [
-    {
+   "orders": [],
+   "positions": {
+    "4xxM4cdb6MEsCxM52xvYqkNbzvdeWWsPDZrBcTqVGUar": {
+     "cost": 100.0,
      "decided": 1797406660,
+     "entry_liq": 896544,
+     "entry_mcap": 11336258,
+     "entry_price": 0.00118,
+     "fee_in": 0.9756097560975611,
+     "last_liq": 896544,
+     "last_price": 0.00118,
+     "last_seen": 1797407522,
      "meta": {
       "hold_min": 103
      },
-     "pair": "4xxM4cdb6MEsCxM52xvYqkNbzvdeWWsPDZrBcTqVGUar",
+     "opened": 1797407522,
+     "peak": 0.00118,
+     "qty": 82678.79288962382,
      "reason": "random pick \u00b7 rug check ok (1/100 risk)",
-     "side": "buy",
      "signal_price": 0.001175,
+     "slip_in": 1.4634146341463417,
      "sym": "GIGA",
-     "usd": 100.0
+     "token": "63LfDmNb3MQ8mw9MtZ2To9bEA2M71kZUUGq5tiJxcqj9"
     }
-   ],
-   "positions": {}
+   }
   }
  },
- "breadth": 0,
- "last_run": 1797406660
+ "breadth": 2.47,
+ "last_run": 1797407522
 }

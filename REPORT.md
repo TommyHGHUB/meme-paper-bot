@@ -2,7 +2,7 @@
 
 **FAKE MONEY ONLY.** No wallet, no exchange, no real trades. Prices are real (DexScreener).
 
-Updated: Wed 16 Dec 2026 07:37 UTC · Phase: **Weeks 1-2: tuning allowed** · Tracking 197 pairs (216 tokens)
+Updated: Wed 16 Dec 2026 07:52 UTC · Phase: **Weeks 1-2: tuning allowed** · Tracking 215 pairs (237 tokens)
 
 Costs counted on every trade: 1% fee each way, 0.5-6% slippage each way by liquidity, rugs = -100%.
 
@@ -16,9 +16,9 @@ Costs counted on every trade: 1% fee each way, 0.5-6% slippage each way by liqui
 | D Range Breakout | $1,000.00 | +0.0% | 0 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 0.0% |
 | E Buy Pressure | $1,000.00 | +0.0% | 0 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 0.0% |
 | F Bounce Back | $1,000.00 | +0.0% | 0 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 0.0% |
-| X Random Control | $1,000.00 | +0.0% | 0 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 0.0% |
+| X Random Control | $995.12 | -0.5% | 1 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 0.5% |
 
-All 7 bots combined: $7,000.00 from $7,000 (+0.0%).
+All 7 bots combined: $6,995.12 from $7,000 (-0.1%).
 
 ## Weekly P&L (closed trades)
 
@@ -32,7 +32,9 @@ Not judged yet. Results before the locked window don't count.
 
 ## Open positions
 
-None.
+| Bot | Token | Opened (UTC) | Move | Stake | Why it bought |
+| --- | --- | --- | ---: | ---: | --- |
+| X Random Control | GIGA | 16 Dec 07:52 | +0.0% | $100.00 | random pick · rug check ok (1/100 risk) |
 
 ## Last 25 closed trades
 

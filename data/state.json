@@ -14,9 +14,9 @@
      "entry_mcap": 9451659,
      "entry_price": 0.009453,
      "fee_in": 1.0012574548680955,
-     "last_liq": 1073197,
-     "last_price": 0.009711,
-     "last_seen": 1797437080,
+     "last_liq": 1094907,
+     "last_price": 0.0101,
+     "last_seen": 1797437679,
      "meta": {},
      "opened": 1797424988,
      "peak": 0.01041,
@@ -52,7 +52,6 @@
   "D Range Breakout": {
    "cash": 989.7024366136354,
    "cooldown": {
-    "8Jx8AAHj86wbQgUTjGuj6GTTL5Ps3cqxKRTvpaJApump": 1797426849,
     "Hh3oTaqDCKKfdBgsQEvxp9sUwyNf8x9qmKqEMLBWpump": 1797431678
    },
    "day": 20803,
@@ -79,18 +78,7 @@
    },
    "day": 20803,
    "day_start": 1000.0,
-   "orders": [
-    {
-     "decided": 1797437080,
-     "meta": {},
-     "pair": "Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr",
-     "reason": "-16% in 24h, selling has stopped, liquidity steady \u00b7 rug check ok (1/100 risk)",
-     "side": "buy",
-     "signal_price": 0.009056,
-     "sym": "CLAUDIA",
-     "usd": 96.02142417197996
-    }
-   ],
+   "orders": [],
    "positions": {
     "4AZRPNEfCJ7iw28rJu5aUyeQhYcvdcNm8cswyL51AY9i": {
      "cost": 98.25620833248948,
@@ -99,12 +87,12 @@
      "entry_mcap": 9523878,
      "entry_price": 0.009525,
      "fee_in": 0.9680414614038373,
-     "last_liq": 1073197,
-     "last_price": 0.009711,
-     "last_seen": 1797437080,
+     "last_liq": 1094907,
+     "last_price": 0.0101,
+     "last_seen": 1797437679,
      "meta": {},
      "opened": 1797427449,
-     "peak": 0.009711,
+     "peak": 0.0101,
      "qty": 10163.164949121652,
      "reason": "-45% in 24h, selling has stopped, liquidity steady \u00b7 rug check ok (34/100 risk)",
      "signal_price": 0.01041,
@@ -119,9 +107,9 @@
      "entry_mcap": 1047852,
      "entry_price": 0.001048,
      "fee_in": 0.923221203754058,
-     "last_liq": 225121,
-     "last_price": 0.001073,
-     "last_seen": 1797437080,
+     "last_liq": 227923,
+     "last_price": 0.0011,
+     "last_seen": 1797437679,
      "meta": {},
      "opened": 1797432878,
      "peak": 0.001105,
@@ -131,6 +119,26 @@
      "slip_in": 2.769663611262174,
      "sym": "Punch",
      "token": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump"
+    },
+    "Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr": {
+     "cost": 96.02142417197996,
+     "decided": 1797437080,
+     "entry_liq": 426850,
+     "entry_mcap": 8616516,
+     "entry_price": 0.009106,
+     "fee_in": 0.9367943821656582,
+     "last_liq": 426850,
+     "last_price": 0.009106,
+     "last_seen": 1797437679,
+     "meta": {},
+     "opened": 1797437679,
+     "peak": 0.009106,
+     "qty": 10287.660687081685,
+     "reason": "-16% in 24h, selling has stopped, liquidity steady \u00b7 rug check ok (1/100 risk)",
+     "signal_price": 0.009056,
+     "slip_in": 1.4051915732484872,
+     "sym": "CLAUDIA",
+     "token": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM"
     }
    },
    "streak": 1
@@ -149,6 +157,6 @@
    "streak": 2
   }
  },
- "breadth": -2.09,
- "last_run": 1797437080
+ "breadth": -2.19,
+ "last_run": 1797437679
 }

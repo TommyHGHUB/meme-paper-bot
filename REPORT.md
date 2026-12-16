@@ -2,7 +2,7 @@
 
 **FAKE MONEY ONLY.** No wallet, no exchange, no real trades. Prices are real (DexScreener).
 
-Updated: Wed 16 Dec 2026 16:15 UTC · Phase: **Weeks 1-2: tuning allowed** · Tracking 157 pairs (188 tokens)
+Updated: Wed 16 Dec 2026 16:25 UTC · Phase: **Weeks 1-2: tuning allowed** · Tracking 159 pairs (191 tokens)
 
 Costs counted on every trade: 1% fee each way, 0.5-6% slippage each way by liquidity, rugs = -100%.
 
@@ -10,15 +10,15 @@ Costs counted on every trade: 1% fee each way, 0.5-6% slippage each way by liqui
 
 | Bot | Balance | Return | Open | Closed trades | Win rate | Net P&L | P&L without best trade | Costs paid | Rugs | Max drawdown |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| A Volume Leader | $1,027.18 | +2.7% | 1 | 2 | 50% | $+23.43 | $-6.71 | $10.87 | 0 | 1.6% |
+| A Volume Leader | $1,029.26 | +2.9% | 1 | 2 | 50% | $+23.43 | $-6.71 | $10.87 | 0 | 1.6% |
 | B Survivor | $1,000.00 | +0.0% | 0 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 0.0% |
 | C Dip on Runner | $980.76 | -1.9% | 0 | 1 | 0% | $-19.24 | $-19.24 | $7.21 | 0 | 1.9% |
 | D Range Breakout | $989.70 | -1.0% | 0 | 3 | 33% | $-10.30 | $-16.45 | $15.53 | 0 | 2.0% |
 | E Buy Pressure | $973.57 | -2.6% | 0 | 2 | 0% | $-26.43 | $-26.43 | $14.84 | 0 | 2.6% |
-| F Bounce Back | $959.00 | -4.1% | 3 | 2 | 50% | $-33.47 | $-38.77 | $14.50 | 0 | 5.9% |
+| F Bounce Back | $953.74 | -4.6% | 3 | 2 | 50% | $-33.47 | $-38.77 | $14.50 | 0 | 5.9% |
 | X Random Control | $932.62 | -6.7% | 0 | 6 | 0% | $-67.37 | $-67.37 | $32.25 | 0 | 7.1% |
 
-All 7 bots combined: $6,862.83 from $7,000 (-2.0%).
+All 7 bots combined: $6,859.65 from $7,000 (-2.0%).
 
 ## Weekly P&L (closed trades)
 
@@ -42,10 +42,10 @@ Not judged yet. Results before the locked window don't count.
 
 | Bot | Token | Opened (UTC) | Move | Stake | Why it bought |
 | --- | --- | --- | ---: | ---: | --- |
-| A Volume Leader | Pnut  | 16 Dec 12:43 | +6.8% | $101.63 | top-4 by 1h volume, +2% 1h, buys>sells · rug check ok (34/100 risk) |
-| F Bounce Back | Pnut  | 16 Dec 13:24 | +6.0% | $98.26 | -45% in 24h, selling has stopped, liquidity steady · rug check ok (34/100 risk) |
-| F Bounce Back | Punch | 16 Dec 14:54 | +1.9% | $96.02 | -19% in 24h, selling has stopped, liquidity steady · rug check ok (1/100 risk) |
-| F Bounce Back | CLAUDIA | 16 Dec 16:14 | +0.0% | $96.02 | -16% in 24h, selling has stopped, liquidity steady · rug check ok (1/100 risk) |
+| A Volume Leader | Pnut  | 16 Dec 12:43 | +9.0% | $101.63 | top-4 by 1h volume, +2% 1h, buys>sells · rug check ok (34/100 risk) |
+| F Bounce Back | Pnut  | 16 Dec 13:24 | +8.1% | $98.26 | -45% in 24h, selling has stopped, liquidity steady · rug check ok (34/100 risk) |
+| F Bounce Back | Punch | 16 Dec 14:54 | -6.6% | $96.02 | -19% in 24h, selling has stopped, liquidity steady · rug check ok (1/100 risk) |
+| F Bounce Back | CLAUDIA | 16 Dec 16:14 | +0.3% | $96.02 | -16% in 24h, selling has stopped, liquidity steady · rug check ok (1/100 risk) |
 
 ## Last 25 closed trades
 

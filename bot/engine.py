@@ -44,6 +44,22 @@ def save_state(st):
         json.dump(st, f, indent=1, sort_keys=True)
 
 
+def _migrate_header(path, fields):
+    """New bots added: rewrite the CSV with the new columns (old rows keep blanks for new bots)."""
+    if not os.path.exists(path):
+        return
+    with open(path, newline="") as f:
+        rows = list(csv.DictReader(f))
+        f.seek(0)
+        header = next(csv.reader(f), [])
+    if header == fields:
+        return
+    with open(path, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+
+
 def _append(path, fields, row):
     new = not os.path.exists(path)
     with open(path, "a", newline="") as f:
@@ -244,6 +260,7 @@ def run(rows, hist, now):
         bot["cooldown"] = {t: ts for t, ts in bot["cooldown"].items() if now - ts < config.COOLDOWN_SECONDS}
 
     eq = {name: round(equity(bot, latest), 2) for name, bot in st["bots"].items()}
+    _migrate_header(EQUITY, ["ts"] + bot_names())
     _append(EQUITY, ["ts"] + bot_names(), {"ts": now, **eq})
     with open(RUGCACHE, "w") as f:
         json.dump(rug_cache, f)

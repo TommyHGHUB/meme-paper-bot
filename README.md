@@ -24,6 +24,13 @@ Every 10 minutes GitHub Actions runs `run.py`:
 | D Range Breakout | Breaks a tight 3h range on 1.7x volume (rising market only) |
 | E Buy Pressure | Buyers outnumber sellers 1.2x on real trade size (rising market only) |
 | F Bounce Back | Mid-size coins down 12–50% in 24h, once selling stops |
+| G Big Coin Trend | Large coins ($30M+) trending up for a day+, ride up to 48h (rising market only) |
+| H Liquidity Inflow | Pool liquidity up 20%+ in 6h with price rising |
+| I Volume Shock | 5m volume 3x normal, mostly buyers, price just moving; out within 1h (rising market only) |
+| J Uptrend Pullback | Up 6%+ on the day, 2-12% dip in the last hour, turning up |
+| K Crowd Arriving | Trade count 2.5x normal, small average trade, buyers 1.2x (rising market only) |
+| L Flash Dip | Big coin drops 5%+ in an hour while the day is not a crash; quick bounce |
+| M Steady Climber | Higher every hour for 4h, +8-50% total, no single jump over 15% |
 | X Random Control | Random picks: the luck baseline every bot must beat |
 
 Rules live in `bot/strategies/`. Settings and the pass bar live in `bot/config.py`.
@@ -32,6 +39,7 @@ Rules live in `bot/strategies/`. Settings and the pass bar live in `bot/config.p
 
 - 16 Dec 2026 (tuning window): zero trades overnight. Causes: (1) fake pools (fake "SOL"/"PEPE" with $2bn "liquidity", no trades) froze the market-mood reading at 0% so A/D/E never switched on, and beat real coins in the copycat check; (2) GitHub ran the job every 45-90 min, not every 10, so history-based rules (B/C/D/F) never had data; (3) only ~15 tradeable coins. Fixes: real-coin filter, mood switch at -2%, each job loops a cycle every 10 min, GeckoTerminal discovery of actively traded coins, entry thresholds loosened (same strategy logic), re-entry cooldown 6h -> 3h. 11:00: after 3h of 10-min data, A and F traded but B/C/D/E had 0 entries; loosened those four again (B age to 14 days + 25% dump, C runner +25%, D 1.7x volume, E 1.2x buy/sell).
 - 16 Dec 17:10 (Tommy asked for bigger bets): max position 10% -> 20% of balance for every bot including control; control max positions 5 -> 4; daily stop 6% -> 10% so one normal loss at the new size does not freeze a bot. Loss-streak pause, rug and fake-pool filters unchanged.
+- 16 Dec 17:30 (Tommy asked to double the bots): added G-M, 7 new strategies built on the overnight research (momentum only in big coins, real money flowing into pools, buying-crowd breadth over wash volume, short reversals in big coins). Same $1,000, 20% sizing and shared safety rules. They start 16 Dec, so they have 2 weeks of tuning like the rest.
 
 ## Test plan
 

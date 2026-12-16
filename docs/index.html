@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#06080b">
 <title>Night Desk · paper trading</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Night Desk: a paper-trading dashboard where seven meme coin bots trade fake money on real prices.">
+<meta name="description" content="Night Desk: a paper-trading dashboard where fourteen meme coin bots trade fake money on real prices.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -185,7 +185,7 @@ footer{margin:26px 4px 0;font-size:11.5px;color:var(--faint);line-height:1.6;fon
 
 <script>
 const $ = s => document.querySelector(s);
-const COLORS = ['#8fd8ff','#5fe0a3','#c9a7ff','#f2c46d','#ff9b7a','#e58fd0','#6b7682'];
+const COLORS = ['#8fd8ff','#5fe0a3','#c9a7ff','#f2c46d','#ff9b7a','#e58fd0','#7aa7ff','#b8e86b','#ff6f91','#4fd1c5','#ffd36b','#a0a8ff','#d9a07a','#6b7682'];
 const RAW = 'https://raw.githubusercontent.com/TommyHGHUB/meme-paper-bot/main/docs/live.json';
 const CREW = {
   A:{code:'STAMPEDE', plain:'Jumps on whichever coins have the most trading right now and are still going up. Follows the herd, and only when the market is rising.'},
@@ -194,6 +194,13 @@ const CREW = {
   D:{code:'JAILBREAK', plain:'Watches coins stuck in a tight price range and buys the moment one breaks out with big volume. Rising market only.'},
   E:{code:'HEATSEEKER', plain:'Buys when far more people are buying a coin than selling it, and skips coins that look faked. Rising market only.'},
   F:{code:'RUBBER BAND', plain:'Buys mid-size coins after a hard down day, once the selling stops, for a bounce. Built to work when the market is falling.'},
+  G:{code:'JUGGERNAUT', plain:'Only trades big, established coins that have been climbing for a day or more, and rides the trend for up to 2 days. Rising market only.'},
+  H:{code:'FLOODGATE', plain:'Buys when new money is being poured into a coin (its pool grew 20%+ in 6 hours) and the price is rising with it. That is much harder to fake than volume.'},
+  I:{code:'TRIPWIRE', plain:'Catches the first 5 minutes of a sudden burst of buying, 3x normal volume, then gets out within an hour. Rising market only.'},
+  J:{code:'UNDERTOW', plain:'Waits for a coin that is up on the day to dip a little in the last hour, then buys when it stops falling. Small target, tight stop.'},
+  K:{code:'SWARM', plain:'Buys when lots of ordinary people suddenly pile in: 2.5x the normal number of trades, mostly small buyers, not one whale or a bot. Rising market only.'},
+  L:{code:'SNAPBACK', plain:'Buys a big, established coin right after a sudden 5%+ drop in an hour, once the drop stops. Bets on a quick bounce. Works in falling markets too.'},
+  M:{code:'STAIRCASE', plain:'Buys coins that went up every single hour for 4 hours without any crazy jump. Slow, steady climbs tend to last longer than spikes.'},
   X:{code:'COIN FLIP', plain:'Buys random coins. Pure luck. Every other bot has to beat this one.'}};
 const crew = b => CREW[b.id] || {code:b.name, plain:''};
 const codeOf = name => (CREW[name[0]] || {code:name}).code;
@@ -290,8 +297,8 @@ function render() {
   const prog = Math.max(0, Math.min(100, (nowS - s0)/(s1 - s0)*100)), lockAt = (lk - s0)/(s1 - s0)*100;
   const beating = strats.filter(b => b.balance > ctrl.balance).length;
   const msg = nowS < s0 ? 'The test starts tomorrow. Bots are warming up on live prices.'
-    : nowS < lk ? `Warm-up: results don't count yet. ${beating} of 6 bots are ahead of Coin Flip so far.`
-    : nowS < s1 ? `Locked: no changes allowed. ${beating} of 6 bots are ahead of Coin Flip.` : 'Test finished. Check the verdict in the report.';
+    : nowS < lk ? `Warm-up: results don't count yet. ${beating} of ${strats.length} bots are ahead of Coin Flip so far.`
+    : nowS < s1 ? `Locked: no changes allowed. ${beating} of ${strats.length} bots are ahead of Coin Flip.` : 'Test finished. Check the verdict in the report.';
   $('#progress').innerHTML = `<div class="t"><b>${nowS < s0 ? 'Starting soon' : 'Day ' + Math.min(day, days) + ' of ' + days}</b><span>${tip('phase', esc(D.phase))}</span></div>
     <div class="track"><i style="width:${prog}%"></i><u style="left:${lockAt}%"></u></div><p>${msg}</p>`;
 

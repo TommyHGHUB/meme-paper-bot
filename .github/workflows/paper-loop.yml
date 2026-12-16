@@ -1,0 +1,41 @@
+name: paper-loop
+# GitHub's cron runs far less often than every 10 minutes on free repos.
+# This job runs a cycle every 10 minutes for ~5.5 hours, then starts its next shift.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: paper-trade
+  cancel-in-progress: false
+
+jobs:
+  loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Paper-trade every 10 minutes (fake money only)
+        run: |
+          git config user.name "paper-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          end=$(( $(date +%s) + 330*60 ))
+          while [ $(date +%s) -lt $end ]; do
+            start=$(date +%s)
+            git pull -q --rebase origin main || true
+            python3 run.py || echo "cycle failed"
+            git add -A data REPORT.md docs/live.json
+            if ! git diff --cached --quiet; then
+              git commit -q -m "paper run $(date -u +%Y-%m-%dT%H:%MZ)"
+              for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
+            fi
+            sleep $(( 600 - ( $(date +%s) - start ) % 600 ))
+          done
+      - name: Start next shift
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run paper-loop.yml --ref main -R ${{ github.repository }}

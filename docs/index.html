@@ -185,7 +185,7 @@ footer{margin:26px 4px 0;font-size:11.5px;color:var(--faint);line-height:1.6;fon
 
 <script>
 const $ = s => document.querySelector(s);
-const COLORS = ['#8fd8ff','#5fe0a3','#c9a7ff','#f2c46d','#ff9b7a','#e58fd0','#7aa7ff','#b8e86b','#ff6f91','#4fd1c5','#ffd36b','#a0a8ff','#d9a07a','#6b7682'];
+const COLORS = ['#8fd8ff','#5fe0a3','#c9a7ff','#f2c46d','#ff9b7a','#e58fd0','#7aa7ff','#b8e86b','#ff6f91','#4fd1c5','#ffd36b','#a0a8ff','#d9a07a','#9a8f84','#6b7682'];
 const RAW = 'https://raw.githubusercontent.com/TommyHGHUB/meme-paper-bot/main/docs/live.json';
 const CREW = {
   A:{code:'STAMPEDE', plain:'Jumps on whichever coins have the most trading right now and are still going up. Follows the herd, and only when the market is rising.'},
@@ -201,7 +201,8 @@ const CREW = {
   K:{code:'SWARM', plain:'Buys when lots of ordinary people suddenly pile in: 2.5x the normal number of trades, mostly small buyers, not one whale or a bot. Rising market only.'},
   L:{code:'SNAPBACK', plain:'Buys a big, established coin right after a sudden 5%+ drop in an hour, once the drop stops. Bets on a quick bounce. Works in falling markets too.'},
   M:{code:'STAIRCASE', plain:'Buys coins that went up every single hour for 4 hours without any crazy jump. Slow, steady climbs tend to last longer than spikes.'},
-  X:{code:'COIN FLIP', plain:'Buys random coins. Pure luck. Every other bot has to beat this one.'}};
+  N:{code:'PAPER HANDS', plain:'A beginner who learned trading from TikTok. Buys any dip with no plan, chases big green candles, sells winners too early and panic-sells losers. Benchmark: a real strategy has to beat this.'},
+  X:{code:'COIN FLIP', plain:'Buys random coins. Pure luck. Every other bot has to beat this one too.'}};
 const crew = b => CREW[b.id] || {code:b.name, plain:''};
 const codeOf = name => (CREW[name[0]] || {code:name}).code;
 const GLOSS = {
@@ -212,6 +213,7 @@ const GLOSS = {
   mcap:['Market cap','Price times every coin that exists. A rough size of the coin: $1M is tiny, $1B is big.'],
   rug:['Rug pull','The people behind a coin pull out all the money and the price goes to nearly zero. The desk counts any held coin whose liquidity falls 80% as a total loss.'],
   control:['Coin Flip (control)','A bot that buys at random. If a strategy can\'t beat random picks, its results are just luck.'],
+  noob:['Paper Hands (noob)','A bot that trades like a TikTok beginner. If a strategy can\'t beat it, it isn\'t a real technique.'],
   delay:['Signal vs fill','The price when the bot decided to buy, compared with the price it actually got 10 minutes later. Real bots also lose a bit to delay.'],
   unreal:['Unrealised','Profit or loss on coins still held, if they were sold now (after costs). It isn\'t locked in until the bot sells.'],
   winrate:['Win rate','The share of trades that made money. A bot can win often and still lose overall if its losses are bigger than its wins.'],
@@ -274,7 +276,7 @@ function chart() {
     if (b.curve.length < 2) return;
     const d = b.curve.map((p, j) => (j ? 'L' : 'M') + sx(p[0]).toFixed(1) + ' ' + sy(p[1]).toFixed(1)).join('');
     const dim = filter !== 'all' && filter !== b.name;
-    out += `<path d="${d}" fill="none" stroke="${COLORS[i]}" stroke-width="${b.id==='X'?1.2:1.6}" ${b.id==='X'?'stroke-dasharray="4 4"':''} opacity="${dim?.15:.95}"/>`;
+    out += `<path d="${d}" fill="none" stroke="${COLORS[i]}" stroke-width="${(b.id==='X'||b.id==='N')?1.2:1.6}" ${(b.id==='X'||b.id==='N')?'stroke-dasharray="4 4"':''} opacity="${dim?.15:.95}"/>`;
   });
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svg.innerHTML = out;
@@ -283,7 +285,9 @@ function chart() {
 
 function render() {
   const ctrl = D.bots.find(b => b.id === 'X');
-  const strats = D.bots.filter(b => b.id !== 'X');
+  const noob = D.bots.find(b => b.id === 'N') || ctrl;
+  const isBench = b => b.id === 'X' || b.id === 'N';
+  const strats = D.bots.filter(b => !isBench(b));
   const best = D.total_trades || D.positions.length ? [...strats].sort((a, b) => b.balance - a.balance)[0] : null;
   const total = D.bots.reduce((s, b) => s + b.balance, 0), start = D.start_balance * D.bots.length;
   const costs = D.bots.reduce((s, b) => s + b.costs, 0), rugs = D.bots.reduce((s, b) => s + b.rugs, 0);
@@ -295,17 +299,17 @@ function render() {
   const s0 = Date.parse(D.start+'T00:00:00Z')/1000, s1 = Date.parse(D.lock_to+'T00:00:00Z')/1000, lk = Date.parse(D.lock_from+'T00:00:00Z')/1000;
   const nowS = Date.now()/1000, day = Math.max(0, Math.floor((nowS - s0)/86400) + 1), days = Math.round((s1-s0)/86400);
   const prog = Math.max(0, Math.min(100, (nowS - s0)/(s1 - s0)*100)), lockAt = (lk - s0)/(s1 - s0)*100;
-  const beating = strats.filter(b => b.balance > ctrl.balance).length;
+  const beating = strats.filter(b => b.balance > ctrl.balance && b.balance > noob.balance).length;
   const msg = nowS < s0 ? 'The test starts tomorrow. Bots are warming up on live prices.'
-    : nowS < lk ? `Warm-up: results don't count yet. ${beating} of ${strats.length} bots are ahead of Coin Flip so far.`
-    : nowS < s1 ? `Locked: no changes allowed. ${beating} of ${strats.length} bots are ahead of Coin Flip.` : 'Test finished. Check the verdict in the report.';
+    : nowS < lk ? `Warm-up: results don't count yet. ${beating} of ${strats.length} bots are ahead of both Coin Flip and Paper Hands so far.`
+    : nowS < s1 ? `Locked: no changes allowed. ${beating} of ${strats.length} bots are ahead of both Coin Flip and Paper Hands.` : 'Test finished. Check the verdict in the report.';
   $('#progress').innerHTML = `<div class="t"><b>${nowS < s0 ? 'Starting soon' : 'Day ' + Math.min(day, days) + ' of ' + days}</b><span>${tip('phase', esc(D.phase))}</span></div>
     <div class="track"><i style="width:${prog}%"></i><u style="left:${lockAt}%"></u></div><p>${msg}</p>`;
 
   $('#kpis').innerHTML = [
     ['All bots together', usd(total), `<span class="${cls(total-start)}">${pct((total/start-1)*100)}</span> from ${usd(start)}`],
     ['Top bot', best ? crew(best).code : '—', best ? `<span class="${cls(best.balance-ctrl.balance)}">${usd(best.balance-ctrl.balance,1)}</span> vs ${tip('control','Coin Flip')}` : 'no trades yet'],
-    ['Coin Flip (luck)', usd(ctrl.balance), `<span class="${cls(ctrl.ret)}">${pct(ctrl.ret)}</span> the bar to beat`],
+    ['Benchmarks', `${usd(ctrl.balance)} · ${usd(noob.balance)}`, `${tip('control','Coin Flip')} <span class="${cls(ctrl.ret)}">${pct(ctrl.ret)}</span> · ${tip('noob','Paper Hands')} <span class="${cls(noob.ret)}">${pct(noob.ret)}</span>`],
     ['Holding now', D.positions.length + ' coins', `<span class="${cls(upnl)}">${usd(upnl,1)}</span> ${tip('unreal','if sold now')}`],
     ['Trades done', D.total_trades, `${D.orders.length} waiting to fill`],
     ['Lost to costs', usd(costs), `${tip('fee','fees')} + ${tip('slippage','slippage')} · ${rugs} ${tip('rug', rugs===1?'rug':'rugs')}`],
@@ -313,14 +317,14 @@ function render() {
 
   $('#bots').innerHTML = D.bots.map((b, i) => `
     <div class="glass bot ${filter===b.name?'on':''}" data-bot="${esc(b.name)}">
-      <div class="top"><div class="badge ${b.id==='X'?'x':''}" style="color:${COLORS[i]}">${b.id}</div><div class="nm"><div class="code">${crew(b).code}</div>
+      <div class="top"><div class="badge ${isBench(b)?'x':''}" style="color:${COLORS[i]}">${b.id}</div><div class="nm"><div class="code">${crew(b).code}</div>
         <div class="faint mono" style="font-size:10px;letter-spacing:.06em;margin-top:2px">${esc(b.name.slice(2))}</div></div>
         <div><div class="bal">${usd(b.balance)}</div><div class="ret ${cls(b.ret)}">${pct(b.ret)}</div></div></div>
       <div class="ds">${esc(crew(b).plain)}</div>
-      <div class="say">${b.id==='X' ? (b.trades ? `Luck alone has ${b.ret>=0?'made':'lost'} <b class="${cls(b.ret)}">${usd(Math.abs(b.balance-D.start_balance))}</b> so far.` : 'Hasn\'t traded yet.')
+      <div class="say">${isBench(b) ? (b.trades ? `${b.id==='X'?'Luck alone':'Beginner moves'} ${b.ret>=0?'made':'lost'} <b class="${cls(b.ret)}">${usd(Math.abs(b.balance-D.start_balance))}</b> so far.` : 'Hasn\'t traded yet.')
         : !b.trades && !b.open ? '<span class="dim">Waiting for its setup. Hasn\'t traded yet.</span>'
-        : b.balance > ctrl.balance ? `<b class="up">Beating Coin Flip</b> by ${usd(b.balance-ctrl.balance)}`
-        : b.balance < ctrl.balance ? `<b class="down">Losing to Coin Flip</b> by ${usd(ctrl.balance-b.balance)}` : 'Level with Coin Flip'}</div>
+        : [[ctrl,'Coin Flip'],[noob,'Paper Hands']].map(([c,nm]) => b.balance > c.balance ? `<b class="up">Beats ${nm}</b> by ${usd(b.balance-c.balance)}`
+            : b.balance < c.balance ? `<b class="down">Behind ${nm}</b> by ${usd(c.balance-b.balance)}` : `Level with ${nm}`).join('<br>')}</div>
       ${spark(b.curve, COLORS[i])}
       <div class="mini">
         <div><span>Trades</span>${b.trades}</div><div><span>${tip('winrate','Won')}</span>${b.trades ? b.win.toFixed(0)+'%' : '—'}</div>

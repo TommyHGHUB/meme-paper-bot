@@ -6,6 +6,7 @@ from datetime import datetime, timezone, timedelta
 from . import config
 from .data import DATA
 from .engine import TRADES, EQUITY, CONTROL, bot_names
+from .strategies import NOOB
 
 ROOT = os.path.dirname(DATA)
 START = datetime.strptime(config.TEST_START, "%Y-%m-%d").replace(tzinfo=timezone.utc)
@@ -98,15 +99,16 @@ def write(st, now, n_pairs, universe_size):
     L += ["## Verdict (locked weeks 3-6 only)", "",
           f"Locked window: {LOCK_FROM:%d %b} to {LOCK_TO:%d %b %Y}. A bot passes only if it meets every rule: "
           f"{config.PASS_MIN_TRADES}+ trades, positive after costs, beats the control by {config.PASS_BEAT_CONTROL_PCT:.0f}% of "
-          f"starting balance, still positive without its best trade, profitable in {config.PASS_MIN_PROFITABLE_WEEKS} of 4 weeks, "
+          f"starting balance, beats the TikTok noob benchmark, still positive without its best trade, profitable in {config.PASS_MIN_PROFITABLE_WEEKS} of 4 weeks, "
           f"max drawdown under {config.PASS_MAX_DRAWDOWN_PCT:.0f}%.", ""]
     locked = [t for t in trades if LOCK_FROM <= _t(t["closed"]) < LOCK_TO]
     if nowdt < LOCK_FROM:
         L.append("Not judged yet. Results before the locked window don't count.")
     else:
         ctrl = sum(float(t["pnl_usd"]) for t in locked if t["bot"] == CONTROL)
+        noob = sum(float(t["pnl_usd"]) for t in locked if t["bot"] == NOOB)
         L += ["| Bot | Verdict | Why |", "| --- | --- | --- |"]
-        for n in names[:-1]:
+        for n in [x for x in names if x not in (CONTROL, NOOB)]:
             tr = [t for t in locked if t["bot"] == n]
             curve = [float(r[n]) for r in eq if LOCK_FROM <= _t(r["ts"]) < LOCK_TO]
             s = stats(tr, curve)
@@ -115,13 +117,14 @@ def write(st, now, n_pairs, universe_size):
             if s["trades"] < config.PASS_MIN_TRADES: fails.append(f"only {s['trades']} trades")
             if s["pnl"] <= 0: fails.append("lost money after costs")
             if s["pnl"] - ctrl < config.START_BALANCE * config.PASS_BEAT_CONTROL_PCT / 100: fails.append("didn't beat control by enough")
+            if s["pnl"] <= noob: fails.append("didn't beat the noob trader")
             if s["no_best"] <= 0: fails.append("negative without its best trade")
             if sum(1 for v in wk if v > 0) < config.PASS_MIN_PROFITABLE_WEEKS: fails.append("not profitable in 3 of 4 weeks")
             if s["dd"] >= config.PASS_MAX_DRAWDOWN_PCT: fails.append(f"drawdown {s['dd']:.0f}%")
             done = nowdt >= LOCK_TO
             verdict = "PASS" if not fails and done else ("FAIL" if fails and done else "In progress")
             L.append(f"| {n} | {verdict} | {'; '.join(fails) or 'meeting every rule so far'} |")
-        L += ["", "Warning: with 6 strategies tested, one can look good by luck. A pass means more paper testing, never real money."]
+        L += ["", f"Warning: with {len(names) - 2} strategies tested, one can look good by luck. A pass means more paper testing, never real money."]
     L.append("")
 
     # open positions

@@ -12,13 +12,13 @@ Costs counted on every trade: 1% fee each way, 0.5-6% slippage each way by liqui
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | A Volume Leader | $1,017.06 | +1.7% | 1 | 2 | 50% | $+23.43 | $-6.71 | $10.87 | 0 | 1.5% |
 | B Survivor | $1,000.00 | +0.0% | 0 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 0.0% |
-| C Dip on Runner | $1,000.00 | +0.0% | 0 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 0.0% |
-| D Range Breakout | $989.70 | -1.0% | 1 | 2 | 50% | $+1.74 | $-4.41 | $11.52 | 0 | 2.0% |
+| C Dip on Runner | $992.31 | -0.8% | 1 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 0.8% |
+| D Range Breakout | $989.70 | -1.0% | 0 | 3 | 33% | $-10.30 | $-16.45 | $15.53 | 0 | 2.0% |
 | E Buy Pressure | $973.57 | -2.6% | 0 | 2 | 0% | $-26.43 | $-26.43 | $14.84 | 0 | 2.6% |
 | F Bounce Back | $959.67 | -4.0% | 1 | 2 | 50% | $-33.47 | $-38.77 | $14.50 | 0 | 4.7% |
 | X Random Control | $932.62 | -6.7% | 0 | 6 | 0% | $-67.37 | $-67.37 | $32.25 | 0 | 7.1% |
 
-All 7 bots combined: $6,872.62 from $7,000 (-1.8%).
+All 7 bots combined: $6,864.93 from $7,000 (-1.9%).
 
 ## Weekly P&L (closed trades)
 
@@ -27,7 +27,7 @@ All 7 bots combined: $6,872.62 from $7,000 (-1.8%).
 | A Volume Leader | $+23.43 |
 | B Survivor | $+0.00 |
 | C Dip on Runner | $+0.00 |
-| D Range Breakout | $+1.74 |
+| D Range Breakout | $-10.30 |
 | E Buy Pressure | $-26.43 |
 | F Bounce Back | $-33.47 |
 | X Random Control | $-67.37 |
@@ -43,13 +43,14 @@ Not judged yet. Results before the locked window don't count.
 | Bot | Token | Opened (UTC) | Move | Stake | Why it bought |
 | --- | --- | --- | ---: | ---: | --- |
 | A Volume Leader | Pnut  | 16 Dec 12:43 | -3.4% | $101.63 | top-4 by 1h volume, +2% 1h, buys>sells · rug check ok (34/100 risk) |
-| D Range Breakout | HODL | 16 Dec 12:03 | -9.5% | $86.27 | broke 24% above 3h range on 302.1x volume · rug check ok (1/100 risk) |
+| C Dip on Runner | JOB | 16 Dec 14:34 | +0.0% | $100.00 | 22% pullback from 24h high, volume fading, turning up · rug check ok (1/100 risk) |
 | F Bounce Back | Pnut  | 16 Dec 13:24 | -4.1% | $98.26 | -45% in 24h, selling has stopped, liquidity steady · rug check ok (34/100 risk) |
 
 ## Last 25 closed trades
 
 | Closed (UTC) | Bot | Token | P&L | Why in | Why out |
 | --- | --- | --- | ---: | --- | --- |
+| 16 Dec 14:34 | D Range Breakout | HODL | $-12.04 (-14%) | broke 24% above 3h range on 302.1x volume · rug check ok (1/100 risk) | fell back into range -10% |
 | 16 Dec 14:04 | X Random Control | mihao | $-12.88 (-13%) | random pick · rug check ok (1/100 risk) | random hold over |
 | 16 Dec 13:54 | E Buy Pressure | LC | $-15.83 (-16%) | buy/sell 1.7x (1h) 99.0x (5m), avg trade $102 · rug check ok (1/100 risk) | sellers took over (2 checks) |
 | 16 Dec 13:34 | X Random Control | Punch | $-12.56 (-13%) | random pick · rug check ok (1/100 risk) | random hold over |

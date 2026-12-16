@@ -2,7 +2,7 @@
 
 **FAKE MONEY ONLY.** No wallet, no exchange, no real trades. Prices are real (DexScreener).
 
-Updated: Wed 16 Dec 2026 21:06 UTC · Phase: **Weeks 1-2: tuning allowed** · Tracking 189 pairs (205 tokens)
+Updated: Wed 16 Dec 2026 21:16 UTC · Phase: **Weeks 1-2: tuning allowed** · Tracking 176 pairs (210 tokens)
 
 Costs counted on every trade: 1% fee each way, 0.5-6% slippage each way by liquidity, rugs = -100%.
 
@@ -13,20 +13,20 @@ Costs counted on every trade: 1% fee each way, 0.5-6% slippage each way by liqui
 | A Volume Leader | $1,044.29 | +4.4% | 0 | 3 | 67% | $+44.29 | $+14.15 | $14.24 | 0 | 1.6% |
 | B Survivor | $1,000.00 | +0.0% | 0 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 0.0% |
 | C Dip on Runner | $970.18 | -3.0% | 0 | 2 | 0% | $-29.82 | $-29.82 | $9.04 | 0 | 3.0% |
-| D Range Breakout | $976.19 | -2.4% | 1 | 5 | 20% | $-26.50 | $-32.65 | $28.70 | 0 | 3.9% |
-| E Buy Pressure | $960.36 | -4.0% | 2 | 3 | 0% | $-30.20 | $-30.20 | $20.60 | 0 | 4.5% |
-| F Bounce Back | $959.78 | -4.0% | 2 | 5 | 60% | $-29.92 | $-43.78 | $29.60 | 0 | 7.3% |
+| D Range Breakout | $976.99 | -2.3% | 1 | 5 | 20% | $-26.50 | $-32.65 | $28.70 | 0 | 3.9% |
+| E Buy Pressure | $958.91 | -4.1% | 2 | 3 | 0% | $-30.20 | $-30.20 | $20.60 | 0 | 4.5% |
+| F Bounce Back | $955.60 | -4.4% | 3 | 5 | 60% | $-29.92 | $-43.78 | $29.60 | 0 | 7.3% |
 | G Big Coin Trend | $995.11 | -0.5% | 0 | 1 | 0% | $-4.89 | $-4.89 | $5.93 | 0 | 0.6% |
-| H Liquidity Inflow | $997.48 | -0.3% | 1 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 1.9% |
-| I Volume Shock | $982.75 | -1.7% | 2 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 1.7% |
-| J Uptrend Pullback | $975.27 | -2.5% | 1 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 2.6% |
+| H Liquidity Inflow | $1,000.04 | +0.0% | 1 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 1.9% |
+| I Volume Shock | $983.54 | -1.6% | 2 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 1.7% |
+| J Uptrend Pullback | $975.52 | -2.4% | 1 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 2.6% |
 | K Crowd Arriving | $1,000.00 | +0.0% | 0 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 0.0% |
 | L Flash Dip | $1,000.00 | +0.0% | 0 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 0.0% |
-| M Steady Climber | $1,059.76 | +6.0% | 3 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 3.5% |
-| N Noob Trader | $964.39 | -3.6% | 2 | 1 | 100% | $+7.98 | $+0.00 | $10.21 | 0 | 4.7% |
-| X Random Control | $917.44 | -8.3% | 1 | 6 | 0% | $-67.37 | $-67.37 | $32.25 | 0 | 8.3% |
+| M Steady Climber | $1,058.87 | +5.9% | 3 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 3.6% |
+| N Noob Trader | $956.78 | -4.3% | 3 | 1 | 100% | $+7.98 | $+0.00 | $10.21 | 0 | 4.7% |
+| X Random Control | $918.71 | -8.1% | 1 | 6 | 0% | $-67.37 | $-67.37 | $32.25 | 0 | 8.3% |
 
-All 15 bots combined: $14,803.00 from $15,000 (-1.3%).
+All 15 bots combined: $14,794.54 from $15,000 (-1.4%).
 
 ## Weekly P&L (closed trades)
 
@@ -58,21 +58,23 @@ Not judged yet. Results before the locked window don't count.
 
 | Bot | Token | Opened (UTC) | Move | Stake | Why it bought |
 | --- | --- | --- | ---: | ---: | --- |
-| D Range Breakout | USELESS | 16 Dec 19:36 | +4.5% | $195.33 | broke 1% above 3h range on 2.0x volume · rug check ok (1/100 risk) |
+| D Range Breakout | USELESS | 16 Dec 19:36 | +4.9% | $195.33 | broke 1% above 3h range on 2.0x volume · rug check ok (1/100 risk) |
 | E Buy Pressure | STONK | 16 Dec 20:16 | +0.0% | $193.88 | buy/sell 8.4x (1h) 99.0x (5m), avg trade $457 · rug check ok (1/100 risk) |
-| E Buy Pressure | Fartcoin  | 16 Dec 19:46 | +3.0% | $194.71 | buy/sell 1.3x (1h) 99.0x (5m), avg trade $196 · rug check ok (1/100 risk) |
-| F Bounce Back | TWO | 16 Dec 17:45 | +0.6% | $122.36 | -47% in 24h, selling has stopped, liquidity steady · rug check ok (1/100 risk) |
-| F Bounce Back | mihao | 16 Dec 17:55 | +7.4% | $190.37 | -15% in 24h, selling has stopped, liquidity steady · rug check ok (1/100 risk) |
-| H Liquidity Inflow | JOB | 16 Dec 19:36 | +7.0% | $200.00 | pool liquidity +25% in 6h, price +59% · rug check ok (1/100 risk) |
+| E Buy Pressure | Fartcoin  | 16 Dec 19:46 | +2.3% | $194.71 | buy/sell 1.3x (1h) 99.0x (5m), avg trade $196 · rug check ok (1/100 risk) |
+| F Bounce Back | TWO | 16 Dec 17:45 | +2.1% | $122.36 | -47% in 24h, selling has stopped, liquidity steady · rug check ok (1/100 risk) |
+| F Bounce Back | mihao | 16 Dec 17:55 | +6.3% | $190.37 | -15% in 24h, selling has stopped, liquidity steady · rug check ok (1/100 risk) |
+| F Bounce Back | Pnut  | 16 Dec 21:16 | +0.0% | $76.96 | -40% in 24h, selling has stopped, liquidity steady · rug check ok (23/100 risk) |
+| H Liquidity Inflow | JOB | 16 Dec 19:36 | +8.4% | $200.00 | pool liquidity +25% in 6h, price +59% · rug check ok (1/100 risk) |
 | I Volume Shock | STONK | 16 Dec 20:16 | +0.0% | $200.00 | 5m volume 8.3x normal, +2% in 5m, buyers 98 vs 0 · rug check ok (1/100 risk) |
-| I Volume Shock | USELESS | 16 Dec 20:16 | -0.9% | $200.00 | 5m volume 5.1x normal, +2% in 5m, buyers 20 vs 10 · rug check ok (1/100 risk) |
-| J Uptrend Pullback | CBUCKS | 16 Dec 17:25 | -5.1% | $200.00 | +8% on the day, dipped -3% in 1h, turning up · rug check ok (1/100 risk) |
-| M Steady Climber | Pnut  | 16 Dec 17:55 | +52.5% | $200.00 | higher every hour for 4h, +22% total, no jump over 15% · rug check ok (23/100 risk) |
-| M Steady Climber | mihao | 16 Dec 20:56 | -1.6% | $217.62 | higher every hour for 4h, +9% total, no jump over 15% · rug check ok (1/100 risk) |
-| M Steady Climber | CLAUDIA | 16 Dec 21:06 | +0.0% | $214.04 | higher every hour for 4h, +15% total, no jump over 15% · rug check ok (1/100 risk) |
-| N Noob Trader | TETSUO | 16 Dec 17:45 | -20.5% | $114.71 | FOMO: +140%, everyone on TikTok is buying · rug check ok (1/100 risk) |
-| N Noob Trader | AgenC | 16 Dec 17:55 | -8.1% | $94.06 | FOMO: +76%, everyone on TikTok is buying · rug check ok (1/100 risk) |
-| X Random Control | TETSUO | 16 Dec 20:36 | -1.0% | $176.03 | random pick · rug check ok (1/100 risk) |
+| I Volume Shock | USELESS | 16 Dec 20:16 | -0.4% | $200.00 | 5m volume 5.1x normal, +2% in 5m, buyers 20 vs 10 · rug check ok (1/100 risk) |
+| J Uptrend Pullback | CBUCKS | 16 Dec 17:25 | -4.9% | $200.00 | +8% on the day, dipped -3% in 1h, turning up · rug check ok (1/100 risk) |
+| M Steady Climber | Pnut  | 16 Dec 17:55 | +54.5% | $200.00 | higher every hour for 4h, +22% total, no jump over 15% · rug check ok (23/100 risk) |
+| M Steady Climber | CLAUDIA | 16 Dec 21:06 | -1.3% | $214.04 | higher every hour for 4h, +15% total, no jump over 15% · rug check ok (1/100 risk) |
+| M Steady Climber | mihao | 16 Dec 20:56 | -2.6% | $217.62 | higher every hour for 4h, +9% total, no jump over 15% · rug check ok (1/100 risk) |
+| N Noob Trader | TETSUO | 16 Dec 17:45 | -19.9% | $114.71 | FOMO: +140%, everyone on TikTok is buying · rug check ok (1/100 risk) |
+| N Noob Trader | AgenC | 16 Dec 17:55 | -2.1% | $94.06 | FOMO: +76%, everyone on TikTok is buying · rug check ok (1/100 risk) |
+| N Noob Trader | JOB | 16 Dec 21:16 | +0.0% | $192.88 | FOMO: +65%, everyone on TikTok is buying · rug check ok (1/100 risk) |
+| X Random Control | TETSUO | 16 Dec 20:36 | -0.2% | $176.03 | random pick · rug check ok (1/100 risk) |
 
 ## Last 25 closed trades
 

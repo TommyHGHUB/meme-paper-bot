@@ -38,13 +38,62 @@ def discover_tokens():
     return found
 
 
+GT_BASE = "https://api.geckoterminal.com/api/v2/networks/solana"
+SKIP_BASE = {"So11111111111111111111111111111111111111112",  # wrapped SOL
+             "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",  # USDC
+             "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"}  # USDT
+
+
+def _gt_get(path):
+    try:
+        req = urllib.request.Request(GT_BASE + path, headers={"User-Agent": "paper-sim/1.0", "Accept": "application/json"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return json.loads(r.read().decode("utf-8"))
+    except Exception as e:  # noqa: BLE001
+        print(f"[gecko] {path} failed ({e})")
+        return {}
+
+
+def gt_tokens(data, min_liq=50_000, min_vol=100_000):
+    """Base-token addresses of active pools in a GeckoTerminal pools response."""
+    found = set()
+    for pool in (data or {}).get("data") or []:
+        a = pool.get("attributes") or {}
+        try:
+            liq = float(a.get("reserve_in_usd") or 0)
+            vol = float((a.get("volume_usd") or {}).get("h24") or 0)
+        except (TypeError, ValueError):
+            continue
+        tid = (((pool.get("relationships") or {}).get("base_token") or {}).get("data") or {}).get("id", "")
+        addr = tid.split("_", 1)[1] if tid.startswith("solana_") else ""
+        if addr and addr not in SKIP_BASE and liq >= min_liq and vol >= min_vol:
+            found.add(addr)
+    return found
+
+
+def discover_active(hourly=False):
+    """Real, actively traded Solana coins from GeckoTerminal (trending every run, top volume hourly).
+    Free public API, ~30 calls/min limit, no key. Fails quietly."""
+    found = set()
+    paths = ["/trending_pools?page=1", "/trending_pools?page=2"]
+    if hourly:
+        paths += [f"/pools?page={i}&sort=h24_volume_usd_desc" for i in (1, 2, 3)]
+    for i, path in enumerate(paths):
+        if i:
+            time.sleep(2.5)
+        found |= gt_tokens(_gt_get(path))
+    print(f"[gecko] {len(found)} active coins")
+    return found
+
+
 def search_big_memes(queries, min_liq):
     found = set()
     for q in queries:
         data = get("/latest/dex/search?q=" + urllib.parse.quote(q)) or {}
         for p in data.get("pairs") or []:
             liq = (p.get("liquidity") or {}).get("usd") or 0
-            if p.get("chainId") == "solana" and liq >= min_liq:
+            vol = (p.get("volume") or {}).get("h24") or 0
+            if p.get("chainId") == "solana" and liq >= min_liq and vol >= 50_000 and liq < 0.6 * (p.get("marketCap") or p.get("fdv") or 0):
                 found.add(p["baseToken"]["address"])
     return found
 

@@ -76,6 +76,14 @@ def _load_json(path):
     return {}
 
 
+def real(r):
+    """A coin people actually trade, not a fake or dead pool."""
+    return (r["sym"].strip().upper() not in config.QUOTE_SYMBOLS and r["mcap"] > 0
+            and r["vol_h24"] >= config.REAL_MIN_VOL_24H
+            and r["b_h24"] + r["s_h24"] >= config.REAL_MIN_TXNS_24H
+            and r["liq"] / r["mcap"] <= config.REAL_MAX_LIQ_TO_MCAP)
+
+
 def safe(r):
     """Filters every bot shares: enough liquidity, not a fragile pool, not mid pump-and-dump, not a copycat."""
     return (r["liq"] >= config.MIN_LIQUIDITY and r["mcap"] > 0
@@ -134,10 +142,11 @@ def _close(name, bot, pair, fraction, r, reason, now, rug=False):
 def run(rows, hist, now):
     st = load_state()
     latest = {r["pair"]: r for r in rows}
+    rows = [r for r in rows if real(r)]  # strategies only ever see real coins
     liquid = sorted(rows, key=lambda r: r["liq"], reverse=True)[:40]
     h6 = sorted(r["pc_h6"] for r in liquid) or [0]
     breadth = h6[len(h6) // 2]  # median 6h move of the 40 most liquid memes
-    ctx = {"now": now, "hist": hist, "rows": rows, "breadth": breadth, "risk_on": breadth > 0}
+    ctx = {"now": now, "hist": hist, "rows": rows, "breadth": breadth, "risk_on": breadth > config.RISK_ON_BREADTH}
     top_liq = {}
     for r in rows:  # copycat filter: same ticker as a bigger coin
         top_liq[r["sym"].upper()] = max(top_liq.get(r["sym"].upper(), 0), r["liq"])

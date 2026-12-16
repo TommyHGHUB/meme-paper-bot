@@ -6,19 +6,19 @@ MAX_POSITIONS = 3
 
 
 def should_enter(r, ctx):
-    if not (6 <= r["age_h"] <= 72 and r["liq"] >= 75_000 and 300e3 <= r["mcap"] <= 20e6):
+    if not (6 <= r["age_h"] <= 168 and r["liq"] >= 50_000 and 200e3 <= r["mcap"] <= 30e6):
         return None
     hist, now = ctx["hist"].get(r["pair"], []), ctx["now"]
     old = row_ago(hist, 360, now, tolerance=30)
     if old and r["liq"] < old["liq"] * 0.7:
         return None  # liquidity being pulled
     peak = max_price(hist)
-    if not peak or r["price"] > peak * 0.6:
-        return None  # has not dumped 40%+ from its high
+    if not peak or r["price"] > peak * 0.7:
+        return None  # has not dumped 30%+ from its high
     lows = [min_price(window(hist, a, b, now)) for a, b in ((90, 60), (60, 30), (30, 0))]
-    if 0 in lows or not (lows[0] < lows[1] < lows[2]):
+    if 0 in lows or not (lows[0] <= lows[1] <= lows[2]) or lows[0] == lows[2]:
         return None
-    if ratio(r["b_h1"], r["s_h1"]) < 1.2 or r["vol_h1"] < 2 * r["vol_h24"] / 24:
+    if ratio(r["b_h1"], r["s_h1"]) < 1.1 or r["vol_h1"] < 1.3 * r["vol_h24"] / 24:
         return None
     return (f"{(1 - r['price'] / peak):.0%} below high, two higher lows, volume picking up",
             {"stop": max(lows[2], 0), "entry_liq_check": r["liq"]})

@@ -67,7 +67,9 @@ def take_snapshot(now=None):
     new = dex.discover_tokens()
     meta_path = os.path.join(DATA, "meta.json")
     meta = json.load(open(meta_path)) if os.path.exists(meta_path) else {}
-    if now - meta.get("last_search", 0) >= 3600:  # big-meme search about hourly
+    hourly = now - meta.get("last_search", 0) >= 3600
+    new |= dex.discover_active(hourly)
+    if hourly:  # big-meme search about hourly
         new |= dex.search_big_memes(config.BIG_MEME_QUERIES, config.DISCOVERY_MIN_LIQ)
         meta["last_search"] = now
         with open(meta_path, "w") as f:
@@ -80,15 +82,15 @@ def take_snapshot(now=None):
         if not p.get("priceUsd"):
             continue
         r = _row_from_pair(p, now)
-        if r["liq"] >= config.MIN_LIQUIDITY:
+        if r["liq"] >= config.MIN_LIQUIDITY and r["vol_h24"] >= config.REAL_MIN_VOL_24H:
             u[token]["last_ok"] = now
             u[token]["sym"] = r["sym"]
         rows.append(r)
-    # prune dead tokens, then cap by liquidity
-    liq = {r["token"]: r["liq"] for r in rows}
+    # prune dead tokens, then cap by 24h volume (fake pools have huge "liquidity" but no trades)
+    vol = {r["token"]: r["vol_h24"] if r["liq"] >= config.MIN_LIQUIDITY else 0 for r in rows}
     u = {t: v for t, v in u.items() if now - v.get("last_ok", now) < config.UNIVERSE_DROP_AFTER}
     if len(u) > config.UNIVERSE_CAP:
-        keep = sorted(u, key=lambda t: liq.get(t, 0), reverse=True)[:config.UNIVERSE_CAP]
+        keep = sorted(u, key=lambda t: vol.get(t, 0), reverse=True)[:config.UNIVERSE_CAP]
         u = {t: u[t] for t in keep}
     save_universe(u)
     write_rows(rows, now)

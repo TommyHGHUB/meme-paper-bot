@@ -283,7 +283,7 @@ function render() {
   const upnl = D.positions.reduce((s, p) => s + p.upnl, 0);
 
   $('#strip').innerHTML = `<span><em>Fake money</em> · real prices</span><span>Phase · ${esc(D.phase)}</span>
-    <span>Market mood · <b class="${cls(D.breadth||0)}" style="font-weight:500">${(D.breadth||0) > 0 ? 'rising' : 'falling'}</b> ${tip('mood','?')}</span><span>Watching ${D.pairs} pairs</span><span>Locked ${D.lock_from.slice(5)} → ${D.lock_to.slice(5)}</span>`;
+    <span>Market mood · <b class="${cls((D.breadth||0)+2)}" style="font-weight:500">${(D.breadth||0) > -2 ? 'rising' : 'falling'}</b> ${tip('mood','?')}</span><span>Watching ${D.pairs} pairs</span><span>Locked ${D.lock_from.slice(5)} → ${D.lock_to.slice(5)}</span>`;
 
   const s0 = Date.parse(D.start+'T00:00:00Z')/1000, s1 = Date.parse(D.lock_to+'T00:00:00Z')/1000, lk = Date.parse(D.lock_from+'T00:00:00Z')/1000;
   const nowS = Date.now()/1000, day = Math.max(0, Math.floor((nowS - s0)/86400) + 1), days = Math.round((s1-s0)/86400);

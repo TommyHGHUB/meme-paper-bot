@@ -18,15 +18,19 @@ Every 10 minutes GitHub Actions runs `run.py`:
 
 | Bot | Idea |
 | --- | --- |
-| A Volume Leader | Top-3 by 1h volume and still rising |
-| B Survivor | 6–72h old coins that survived a 40%+ dump and are making higher lows |
-| C Dip on Runner | Strong runner, 30–50% pullback on fading volume, turns back up |
-| D Range Breakout | Breaks a tight 3h range on 3x volume |
-| E Buy Pressure | Buyers outnumber sellers 1.5x on real trade size |
-| F Big Meme Mean Reversion | Large liquid memes after a 15%+ daily drop |
+| A Volume Leader | Top-5 by 1h volume and still rising (rising market only) |
+| B Survivor | 6h–7 day old coins that survived a 30%+ dump and are making higher lows |
+| C Dip on Runner | Runner (+40% in 24h), 20–50% pullback on fading volume, turns back up |
+| D Range Breakout | Breaks a tight 3h range on 2x volume (rising market only) |
+| E Buy Pressure | Buyers outnumber sellers 1.3x on real trade size (rising market only) |
+| F Bounce Back | Mid-size coins down 12–50% in 24h, once selling stops |
 | X Random Control | Random picks: the luck baseline every bot must beat |
 
 Rules live in `bot/strategies/`. Settings and the pass bar live in `bot/config.py`.
+
+## Change log
+
+- 16 Dec 2026 (tuning window): zero trades overnight. Causes: (1) fake pools (fake "SOL"/"PEPE" with $2bn "liquidity", no trades) froze the market-mood reading at 0% so A/D/E never switched on, and beat real coins in the copycat check; (2) GitHub ran the job every 45-90 min, not every 10, so history-based rules (B/C/D/F) never had data; (3) only ~15 tradeable coins. Fixes: real-coin filter, mood switch at -2%, each job loops a cycle every 10 min, GeckoTerminal discovery of actively traded coins, entry thresholds loosened (same strategy logic), re-entry cooldown 6h -> 3h.
 
 ## Test plan
 

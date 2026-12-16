@@ -6,7 +6,7 @@ MAX_POSITIONS = 3
 
 
 def should_enter(r, ctx):
-    if not (r["liq"] >= 150_000 and 1e6 <= r["mcap"] <= 100e6 and r["age_h"] >= 12):
+    if not (r["liq"] >= 75_000 and 500e3 <= r["mcap"] <= 200e6 and r["age_h"] >= 12):
         return None
     if not ctx["risk_on"]:
         return None
@@ -14,8 +14,8 @@ def should_enter(r, ctx):
         return None  # huge volume but price barely moving: classic wash-trading sign
     h1, m5 = ratio(r["b_h1"], r["s_h1"]), ratio(r["b_m5"], r["s_m5"])
     txns = r["b_h1"] + r["s_h1"]
-    if h1 >= 1.5 and m5 >= 1.5 and r["vol_h1"] >= 2 * r["vol_h6"] / 6 \
-            and txns and r["vol_h1"] / txns >= 150 and 3 <= r["pc_h1"] <= 40:
+    if h1 >= 1.3 and m5 >= 1.3 and r["vol_h1"] >= 1.5 * r["vol_h6"] / 6 \
+            and txns and r["vol_h1"] / txns >= 75 and 2 <= r["pc_h1"] <= 40:
         return (f"buy/sell {h1:.1f}x (1h) {m5:.1f}x (5m), avg trade ${r['vol_h1'] / txns:.0f}", {"weak": 0})
     return None
 

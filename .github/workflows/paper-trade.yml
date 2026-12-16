@@ -1,5 +1,8 @@
 name: paper-trade
 
+# GitHub only starts scheduled jobs every ~45-90 minutes on busy days, not every 10.
+# So each job loops: one paper-trading cycle every 10 minutes for up to ~110 minutes,
+# saving after each cycle. The next scheduled job queues behind it and takes over.
 on:
   schedule:
     - cron: "*/10 * * * *"
@@ -15,17 +18,24 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
-      - name: Paper-trade one cycle (fake money only)
-        run: python3 run.py
-      - name: Save data and report
+      - name: Paper-trade every 10 minutes (fake money only)
         run: |
           git config user.name "paper-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A data REPORT.md docs/live.json
-          git diff --cached --quiet && exit 0
-          git commit -q -m "paper run $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && exit 0; sleep 5; done
-          exit 1
+          start=$(date +%s)
+          while :; do
+            cycle=$(date +%s)
+            git pull -q --rebase origin main || true
+            python3 run.py || echo "cycle failed, continuing"
+            git add -A data REPORT.md docs/live.json
+            if ! git diff --cached --quiet; then
+              git commit -q -m "paper run $(date -u +%Y-%m-%dT%H:%MZ)"
+              for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
+            fi
+            # stop before the 120-minute timeout; the queued job carries on
+            [ $(( $(date +%s) - start )) -ge 6000 ] && break
+            sleep $(( 600 - ($(date +%s) - cycle) > 0 ? 600 - ($(date +%s) - cycle) : 0 ))
+          done

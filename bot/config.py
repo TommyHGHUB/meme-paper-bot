@@ -3,7 +3,7 @@
 START_BALANCE = 1000.0       # fake USD per bot
 MAX_POSITION_PCT = 0.10      # max 10% of equity per position
 MAX_OPEN_POSITIONS = 5       # per bot (strategies may set a lower cap)
-COOLDOWN_SECONDS = 6 * 3600  # no re-entry on the same token for 6 hours
+COOLDOWN_SECONDS = 3 * 3600  # no re-entry on the same token for 3 hours
 MIN_LIQUIDITY = 20_000       # never trade below this
 
 FEE_PER_SIDE = 0.01          # 1% per buy and per sell
@@ -24,7 +24,7 @@ RUG_LIQUIDITY_DROP = 0.80    # liquidity down 80%+ from entry = rug, position wo
 RUG_MISSING_SECONDS = 30 * 60  # token missing from the feed 30+ minutes = rug
 
 HISTORY_HOURS = 80           # how much snapshot history strategies can see
-UNIVERSE_CAP = 250           # max tokens tracked
+UNIVERSE_CAP = 300           # max tokens tracked
 UNIVERSE_DROP_AFTER = 24 * 3600  # drop tokens that stayed below MIN_LIQUIDITY this long
 
 # Test calendar (UTC dates). Weeks 1-2 tuning allowed, weeks 3-6 locked.
@@ -53,3 +53,12 @@ MIN_SIZE_FACTOR = 0.3
 DAILY_LOSS_LIMIT = 0.06       # bot stops opening trades for the day after -6% from day start
 LOSS_STREAK = 4               # after 4 losses in a row ...
 LOSS_STREAK_PAUSE = 2 * 3600  # ... pause new entries for 2 hours
+
+# "Real coin" filter (16 Dec fix): the hourly search pulled in dozens of fake pools
+# (e.g. fake "SOL"/"PEPE" tokens with $2bn "liquidity" and zero trades). They froze the
+# market-mood reading at 0% and beat real coins in the copycat check. Ignore them.
+QUOTE_SYMBOLS = {"SOL", "WSOL", "SOLANA", "USDC", "USDT", "USD1", "PYUSD", "CASH"}
+REAL_MIN_VOL_24H = 25_000     # at least $25k traded in 24h
+REAL_MIN_TXNS_24H = 100       # at least 100 trades in 24h
+REAL_MAX_LIQ_TO_MCAP = 0.6    # pool bigger than 60% of market cap = fake/seeded pool
+RISK_ON_BREADTH = -2.0        # market mood: "rising" unless the median liquid meme is down 2%+ over 6h

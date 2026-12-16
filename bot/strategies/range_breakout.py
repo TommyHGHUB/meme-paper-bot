@@ -1,4 +1,4 @@
-"""D: Range Breakout. Buy a break above a tight 2-4h range on 3x volume. Rising market only."""
+"""D: Range Breakout. Buy a break above a tight 2-3h range on 2x volume. Rising market only."""
 from .common import window, max_price, min_price, standard_exits, gain
 
 NAME = "D Range Breakout"
@@ -6,17 +6,17 @@ MAX_POSITIONS = 3
 
 
 def should_enter(r, ctx):
-    if not ctx["risk_on"] or not (r["liq"] >= 200_000 and r["age_h"] >= 24):
+    if not ctx["risk_on"] or not (r["liq"] >= 100_000 and r["age_h"] >= 24):
         return None
     hist, now = ctx["hist"].get(r["pair"], []), ctx["now"]
     rng = window(hist, 180, 10, now)
-    if len(rng) < 8:
+    if len(rng) < 6:
         return None
     hi, lo = max_price(rng), min_price(rng)
-    if not lo or (hi - lo) / hi > 0.15:
+    if not lo or (hi - lo) / hi > 0.20:
         return None
     avg_m5 = sum(x["vol_m5"] for x in rng) / len(rng)
-    if r["price"] >= hi * 1.02 and r["vol_m5"] >= 3 * avg_m5 and r["b_m5"] > r["s_m5"]:
+    if r["price"] >= hi * 1.01 and r["vol_m5"] >= 2 * avg_m5 and r["b_m5"] > r["s_m5"]:
         return (f"broke {((r['price'] / hi) - 1):.0%} above 3h range on {r['vol_m5'] / max(avg_m5, 1):.1f}x volume",
                 {"range_hi": hi, "target": r["price"] + 2 * (hi - lo)})
     return None

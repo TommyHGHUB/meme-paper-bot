@@ -16,9 +16,9 @@
      "entry_mcap": 9451659,
      "entry_price": 0.009453,
      "fee_in": 1.0012574548680955,
-     "last_liq": 1061687,
-     "last_price": 0.009424,
-     "last_seen": 1797435279,
+     "last_liq": 1066522,
+     "last_price": 0.00957,
+     "last_seen": 1797435879,
      "meta": {},
      "opened": 1797424988,
      "peak": 0.01041,
@@ -45,7 +45,14 @@
    "cooldown": {},
    "day": 20803,
    "day_start": 1000.0,
-   "orders": [],
+   "orders": [
+    {
+     "fraction": 1.0,
+     "pair": "HAUVBmNthCFmG9SRXMvZ1GAXNpU955hkPdSAsC2cx4C8",
+     "reason": "stop -11%",
+     "side": "sell"
+    }
+   ],
    "positions": {
     "HAUVBmNthCFmG9SRXMvZ1GAXNpU955hkPdSAsC2cx4C8": {
      "cost": 100.0,
@@ -54,9 +61,9 @@
      "entry_mcap": 2009883,
      "entry_price": 0.002063,
      "fee_in": 0.9615384615384615,
-     "last_liq": 162048,
-     "last_price": 0.001941,
-     "last_seen": 1797435279,
+     "last_liq": 156771,
+     "last_price": 0.001828,
+     "last_seen": 1797435879,
      "meta": {
       "stop": 0.0018477499999999998,
       "target": 0.00252795
@@ -112,12 +119,12 @@
      "entry_mcap": 9523878,
      "entry_price": 0.009525,
      "fee_in": 0.9680414614038373,
-     "last_liq": 1061687,
-     "last_price": 0.009424,
-     "last_seen": 1797435279,
+     "last_liq": 1066522,
+     "last_price": 0.00957,
+     "last_seen": 1797435879,
      "meta": {},
      "opened": 1797427449,
-     "peak": 0.009525,
+     "peak": 0.00957,
      "qty": 10163.164949121652,
      "reason": "-45% in 24h, selling has stopped, liquidity steady \u00b7 rug check ok (34/100 risk)",
      "signal_price": 0.01041,
@@ -132,9 +139,9 @@
      "entry_mcap": 1047852,
      "entry_price": 0.001048,
      "fee_in": 0.923221203754058,
-     "last_liq": 213880,
-     "last_price": 0.0009608,
-     "last_seen": 1797435279,
+     "last_liq": 223820,
+     "last_price": 0.001058,
+     "last_seen": 1797435879,
      "meta": {},
      "opened": 1797432878,
      "peak": 0.001075,
@@ -162,6 +169,6 @@
    "streak": 2
   }
  },
- "breadth": -1.19,
- "last_run": 1797435279
+ "breadth": -1.48,
+ "last_run": 1797435879
 }

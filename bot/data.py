@@ -87,6 +87,9 @@ def take_snapshot(now=None):
             u[token]["sym"] = r["sym"]
         rows.append(r)
     # prune dead tokens, then cap by 24h volume (fake pools have huge "liquidity" but no trades)
+    fake = {r["token"] for r in rows if r["sym"].strip().upper() in config.QUOTE_SYMBOLS
+            or (r["mcap"] > 0 and r["liq"] / r["mcap"] > config.REAL_MAX_LIQ_TO_MCAP)}
+    u = {t: v for t, v in u.items() if t not in fake}  # fake/seeded pools: drop at once
     vol = {r["token"]: r["vol_h24"] if r["liq"] >= config.MIN_LIQUIDITY else 0 for r in rows}
     u = {t: v for t, v in u.items() if now - v.get("last_ok", now) < config.UNIVERSE_DROP_AFTER}
     if len(u) > config.UNIVERSE_CAP:

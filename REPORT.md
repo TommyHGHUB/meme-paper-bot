@@ -2,7 +2,7 @@
 
 **FAKE MONEY ONLY.** No wallet, no exchange, no real trades. Prices are real (DexScreener).
 
-Updated: Wed 16 Dec 2026 05:47 UTC · Phase: **Weeks 1-2: tuning allowed** · Tracking 187 pairs (205 tokens)
+Updated: Wed 16 Dec 2026 06:28 UTC · Phase: **Weeks 1-2: tuning allowed** · Tracking 191 pairs (209 tokens)
 
 Costs counted on every trade: 1% fee each way, 0.5-6% slippage each way by liquidity, rugs = -100%.
 

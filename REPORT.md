@@ -13,20 +13,20 @@ Costs counted on every trade: 1% fee each way, 0.5-6% slippage each way by liqui
 | A Volume Leader | $1,044.29 | +4.4% | 0 | 3 | 67% | $+44.29 | $+14.15 | $14.24 | 0 | 1.6% |
 | B Survivor | $1,000.00 | +0.0% | 0 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 0.0% |
 | C Dip on Runner | $970.18 | -3.0% | 0 | 2 | 0% | $-29.82 | $-29.82 | $9.04 | 0 | 3.0% |
-| D Range Breakout | $976.63 | -2.3% | 0 | 4 | 25% | $-23.37 | $-29.52 | $22.92 | 0 | 2.9% |
+| D Range Breakout | $970.86 | -2.9% | 1 | 4 | 25% | $-23.37 | $-29.52 | $22.92 | 0 | 3.5% |
 | E Buy Pressure | $973.57 | -2.6% | 0 | 2 | 0% | $-26.43 | $-26.43 | $14.84 | 0 | 2.6% |
 | F Bounce Back | $951.30 | -4.9% | 3 | 4 | 50% | $-37.61 | $-51.47 | $24.60 | 0 | 7.3% |
 | G Big Coin Trend | $1,000.00 | +0.0% | 0 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 0.0% |
-| H Liquidity Inflow | $1,000.00 | +0.0% | 0 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 0.0% |
+| H Liquidity Inflow | $984.62 | -1.5% | 1 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 1.5% |
 | I Volume Shock | $1,000.00 | +0.0% | 0 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 0.0% |
-| J Uptrend Pullback | $975.43 | -2.5% | 1 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 2.6% |
+| J Uptrend Pullback | $978.74 | -2.1% | 1 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 2.6% |
 | K Crowd Arriving | $1,000.00 | +0.0% | 0 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 0.0% |
 | L Flash Dip | $1,000.00 | +0.0% | 0 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 0.0% |
 | M Steady Climber | $1,082.32 | +8.2% | 1 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 1.4% |
-| N Noob Trader | $962.39 | -3.8% | 3 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 4.7% |
+| N Noob Trader | $962.62 | -3.7% | 3 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 4.7% |
 | X Random Control | $932.62 | -6.7% | 0 | 6 | 0% | $-67.37 | $-67.37 | $32.25 | 0 | 7.1% |
 
-All 15 bots combined: $14,868.73 from $15,000 (-0.9%).
+All 15 bots combined: $14,851.12 from $15,000 (-1.0%).
 
 ## Weekly P&L (closed trades)
 
@@ -58,13 +58,15 @@ Not judged yet. Results before the locked window don't count.
 
 | Bot | Token | Opened (UTC) | Move | Stake | Why it bought |
 | --- | --- | --- | ---: | ---: | --- |
+| D Range Breakout | USELESS | 16 Dec 19:36 | +0.0% | $195.33 | broke 1% above 3h range on 2.0x volume · rug check ok (1/100 risk) |
 | F Bounce Back | CLAUDIA | 16 Dec 16:14 | +7.2% | $96.02 | -16% in 24h, selling has stopped, liquidity steady · rug check ok (1/100 risk) |
 | F Bounce Back | TWO | 16 Dec 17:45 | -2.9% | $122.36 | -47% in 24h, selling has stopped, liquidity steady · rug check ok (1/100 risk) |
 | F Bounce Back | mihao | 16 Dec 17:55 | +8.2% | $190.37 | -15% in 24h, selling has stopped, liquidity steady · rug check ok (1/100 risk) |
-| J Uptrend Pullback | CBUCKS | 16 Dec 17:25 | -5.0% | $200.00 | +8% on the day, dipped -3% in 1h, turning up · rug check ok (1/100 risk) |
+| H Liquidity Inflow | JOB | 16 Dec 19:36 | +0.0% | $200.00 | pool liquidity +25% in 6h, price +59% · rug check ok (1/100 risk) |
+| J Uptrend Pullback | CBUCKS | 16 Dec 17:25 | -3.2% | $200.00 | +8% on the day, dipped -3% in 1h, turning up · rug check ok (1/100 risk) |
 | M Steady Climber | Pnut  | 16 Dec 17:55 | +48.4% | $200.00 | higher every hour for 4h, +22% total, no jump over 15% · rug check ok (23/100 risk) |
 | N Noob Trader | TETSUO | 16 Dec 17:45 | -15.5% | $114.71 | FOMO: +140%, everyone on TikTok is buying · rug check ok (1/100 risk) |
-| N Noob Trader | AgenC | 16 Dec 17:55 | -4.7% | $94.06 | FOMO: +76%, everyone on TikTok is buying · rug check ok (1/100 risk) |
+| N Noob Trader | AgenC | 16 Dec 17:55 | -4.4% | $94.06 | FOMO: +76%, everyone on TikTok is buying · rug check ok (1/100 risk) |
 | N Noob Trader | CLAUDIA | 16 Dec 17:45 | +3.2% | $200.00 | "buy the dip": down 13% today, must be cheap · rug check ok (1/100 risk) |
 
 ## Last 25 closed trades

@@ -16,7 +16,7 @@ def should_enter(r, ctx):
     if not lo or (hi - lo) / hi > 0.20:
         return None
     avg_m5 = sum(x["vol_m5"] for x in rng) / len(rng)
-    if r["price"] >= hi * 1.01 and r["vol_m5"] >= 1.7 * avg_m5 and r["b_m5"] >= r["s_m5"]:
+    if hi * 1.01 <= r["price"] <= hi * 1.12 and r["vol_m5"] >= 1.7 * avg_m5 and r["b_m5"] >= r["s_m5"]:
         return (f"broke {((r['price'] / hi) - 1):.0%} above 3h range on {r['vol_m5'] / max(avg_m5, 1):.1f}x volume",
                 {"range_hi": hi, "target": r["price"] + 2 * (hi - lo)})
     return None
@@ -24,7 +24,7 @@ def should_enter(r, ctx):
 
 def should_exit(pos, r, ctx):
     g = gain(pos, r["price"])
-    if r["price"] < pos["meta"]["range_hi"]:
+    if r["price"] < pos["meta"]["range_hi"] * 0.97:
         return f"fell back into range {g:+.0%}", 1.0
     if r["price"] >= pos["meta"]["target"]:
         return f"target hit {g:+.0%}", 1.0

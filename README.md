@@ -42,6 +42,7 @@ Rules live in `bot/strategies/`. Settings and the pass bar live in `bot/config.p
 - 16 Dec 17:10 (Tommy asked for bigger bets): max position 10% -> 20% of balance for every bot including control; control max positions 5 -> 4; daily stop 6% -> 10% so one normal loss at the new size does not freeze a bot. Loss-streak pause, rug and fake-pool filters unchanged.
 - 16 Dec 17:30 (Tommy asked to double the bots): added G-M, 7 new strategies built on the overnight research (momentum only in big coins, real money flowing into pools, buying-crowd breadth over wash volume, short reversals in big coins). Same $1,000, 20% sizing and shared safety rules. They start 16 Dec, so they have 2 weeks of tuning like the rest.
 - 16 Dec 17:40 (Tommy): added N Noob Trader as a second benchmark next to the random control. The 13 strategy bots must now beat both; the verdict adds "beats the noob". Same sizing as everyone so the comparison is fair.
+- 16 Dec 21:00 (night tuning, 22 trades): costs were the main drag. Pools under $250k cost ~7.5% round trip, so quick small-target bots lost before they started. J and I need $250k+ liquidity, L needs $1M+ (target 6% -> 8%), J target 10% -> 12%, E needs $150k+ and exits on sellers only after 3 checks and 30 min held (it was selling at -10% after 20 min of noise), D won't chase breaks more than 12% above the range (bought AgenC +31% and HODL +24% at the top) and allows a 3% wobble back into range, K needs $100k+.
 
 ## Test plan
 

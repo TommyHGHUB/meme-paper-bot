@@ -6,7 +6,7 @@ MAX_POSITIONS = 3
 
 
 def should_enter(r, ctx):
-    if not ctx["risk_on"] or not (r["liq"] >= 75_000 and 300e3 <= r["mcap"] <= 50e6 and r["age_h"] >= 12):
+    if not ctx["risk_on"] or not (r["liq"] >= 100_000 and 300e3 <= r["mcap"] <= 50e6 and r["age_h"] >= 12):
         return None
     tx1, tx24 = r["b_h1"] + r["s_h1"], r["b_h24"] + r["s_h24"]
     if tx1 < 150 or tx1 < 2.5 * tx24 / 24:

@@ -6,7 +6,7 @@ MAX_POSITIONS = 3
 
 
 def should_enter(r, ctx):
-    if not (r["liq"] >= 75_000 and 500e3 <= r["mcap"] <= 200e6 and r["age_h"] >= 12):
+    if not (r["liq"] >= 150_000 and 500e3 <= r["mcap"] <= 200e6 and r["age_h"] >= 12):
         return None
     if not ctx["risk_on"]:
         return None
@@ -26,8 +26,8 @@ def should_exit(pos, r, ctx):
         return reason, 1.0
     if ratio(r["b_m5"], r["s_m5"]) < 1.0:
         pos["meta"]["weak"] = pos["meta"].get("weak", 0) + 1
-        if pos["meta"]["weak"] >= 2:
-            return "sellers took over (2 checks)", 1.0
+        if pos["meta"]["weak"] >= 3 and ctx["now"] - pos["opened"] >= 1800:
+            return "sellers took over (3 checks)", 1.0
     else:
         pos["meta"]["weak"] = 0
     return None

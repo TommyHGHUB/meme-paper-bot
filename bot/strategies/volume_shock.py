@@ -6,7 +6,7 @@ MAX_POSITIONS = 3
 
 
 def should_enter(r, ctx):
-    if not ctx["risk_on"] or not (r["liq"] >= 100_000 and r["age_h"] >= 24):
+    if not ctx["risk_on"] or not (r["liq"] >= 250_000 and r["age_h"] >= 24):
         return None
     base = window(ctx["hist"].get(r["pair"], []), 120, 10, ctx["now"])
     if len(base) < 6:

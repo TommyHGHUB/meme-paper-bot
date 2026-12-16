@@ -6,7 +6,7 @@ MAX_POSITIONS = 3
 
 
 def should_enter(r, ctx):
-    if not (r["mcap"] >= 10e6 and r["liq"] >= 200_000 and r["age_h"] >= 72):
+    if not (r["mcap"] >= 10e6 and r["liq"] >= 1_000_000 and r["age_h"] >= 72):
         return None
     if not (r["pc_h1"] <= -5 and r["pc_h24"] >= -15 and r["pc_m5"] >= 0):
         return None
@@ -17,5 +17,5 @@ def should_enter(r, ctx):
 
 
 def should_exit(pos, r, ctx):
-    reason = standard_exits(pos, r, ctx["now"], tp=0.06, sl=0.07, max_hold_min=4 * 60)
+    reason = standard_exits(pos, r, ctx["now"], tp=0.08, sl=0.07, max_hold_min=4 * 60)
     return (reason, 1.0) if reason else None

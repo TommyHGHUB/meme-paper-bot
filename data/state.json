@@ -14,9 +14,9 @@
      "entry_mcap": 4213510,
      "entry_price": 0.004213,
      "fee_in": 0.4807692307692307,
-     "last_liq": 180686,
-     "last_price": 0.004064,
-     "last_seen": 1797420189,
+     "last_liq": 178272,
+     "last_price": 0.003938,
+     "last_seen": 1797420788,
      "meta": {},
      "opened": 1797409322,
      "peak": 0.004267,
@@ -75,9 +75,9 @@
      "entry_mcap": 620569,
      "entry_price": 0.0006206,
      "fee_in": 0.941202909548058,
-     "last_liq": 142781,
-     "last_price": 0.0006901,
-     "last_seen": 1797420189,
+     "last_liq": 142973,
+     "last_price": 0.0006889,
+     "last_seen": 1797420788,
      "meta": {},
      "opened": 1797412322,
      "peak": 0.0007053,
@@ -107,9 +107,9 @@
      "entry_mcap": 10359428,
      "entry_price": 0.01036,
      "fee_in": 0.9806539770332162,
-     "last_liq": 1044256,
-     "last_price": 0.008956,
-     "last_seen": 1797420189,
+     "last_liq": 1034702,
+     "last_price": 0.008753,
+     "last_seen": 1797420788,
      "meta": {
       "hold_min": 211
      },
@@ -129,14 +129,14 @@
      "entry_mcap": 1145943,
      "entry_price": 0.001146,
      "fee_in": 0.9285330024581898,
-     "last_liq": 235649,
-     "last_price": 0.001146,
-     "last_seen": 1797420189,
+     "last_liq": 239844,
+     "last_price": 0.001181,
+     "last_seen": 1797420788,
      "meta": {
       "hold_min": 115
      },
      "opened": 1797420189,
-     "peak": 0.001146,
+     "peak": 0.001181,
      "qty": 81023.82220403051,
      "reason": "random pick \u00b7 rug check ok (1/100 risk)",
      "signal_price": 0.001202,
@@ -151,9 +151,9 @@
      "entry_mcap": 449846,
      "entry_price": 0.000471,
      "fee_in": 0.9419430186380238,
-     "last_liq": 75479,
-     "last_price": 0.0004701,
-     "last_seen": 1797420189,
+     "last_liq": 74667,
+     "last_price": 0.0004581,
+     "last_seen": 1797420788,
      "meta": {
       "hold_min": 73
      },
@@ -173,9 +173,9 @@
      "entry_mcap": 3155745,
      "entry_price": 0.003354,
      "fee_in": 0.9384537128046044,
-     "last_liq": 214380,
-     "last_price": 0.003294,
-     "last_seen": 1797420189,
+     "last_liq": 217251,
+     "last_price": 0.003368,
+     "last_seen": 1797420788,
      "meta": {
       "hold_min": 153
      },
@@ -192,6 +192,6 @@
    "streak": 2
   }
  },
- "breadth": -1.63,
- "last_run": 1797420189
+ "breadth": -1.66,
+ "last_run": 1797420788
 }

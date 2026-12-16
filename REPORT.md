@@ -2,7 +2,7 @@
 
 **FAKE MONEY ONLY.** No wallet, no exchange, no real trades. Prices are real (DexScreener).
 
-Updated: Wed 16 Dec 2026 12:33 UTC · Phase: **Weeks 1-2: tuning allowed** · Tracking 143 pairs (163 tokens)
+Updated: Wed 16 Dec 2026 12:43 UTC · Phase: **Weeks 1-2: tuning allowed** · Tracking 144 pairs (163 tokens)
 
 Costs counted on every trade: 1% fee each way, 0.5-6% slippage each way by liquidity, rugs = -100%.
 
@@ -10,15 +10,15 @@ Costs counted on every trade: 1% fee each way, 0.5-6% slippage each way by liqui
 
 | Bot | Balance | Return | Open | Closed trades | Win rate | Net P&L | P&L without best trade | Costs paid | Rugs | Max drawdown |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| A Volume Leader | $1,016.28 | +1.6% | 1 | 1 | 0% | $-6.71 | $-6.71 | $3.73 | 0 | 1.4% |
+| A Volume Leader | $1,032.85 | +3.3% | 2 | 1 | 0% | $-6.71 | $-6.71 | $3.73 | 0 | 1.4% |
 | B Survivor | $1,000.00 | +0.0% | 0 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 0.0% |
 | C Dip on Runner | $1,000.00 | +0.0% | 0 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 0.0% |
-| D Range Breakout | $999.34 | -0.1% | 2 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 1.2% |
+| D Range Breakout | $993.58 | -0.6% | 3 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 1.2% |
 | E Buy Pressure | $989.40 | -1.1% | 0 | 1 | 0% | $-10.60 | $-10.60 | $7.57 | 0 | 1.1% |
-| F Bounce Back | $1,005.30 | +0.5% | 0 | 1 | 100% | $+5.30 | $+0.00 | $8.06 | 0 | 0.8% |
-| X Random Control | $941.15 | -5.9% | 2 | 4 | 0% | $-41.93 | $-41.93 | $17.76 | 0 | 5.9% |
+| F Bounce Back | $997.56 | -0.2% | 1 | 1 | 100% | $+5.30 | $+0.00 | $8.06 | 0 | 0.9% |
+| X Random Control | $934.36 | -6.6% | 2 | 4 | 0% | $-41.93 | $-41.93 | $17.76 | 0 | 6.6% |
 
-All 7 bots combined: $6,951.47 from $7,000 (-0.7%).
+All 7 bots combined: $6,947.75 from $7,000 (-0.7%).
 
 ## Weekly P&L (closed trades)
 
@@ -42,11 +42,14 @@ Not judged yet. Results before the locked window don't count.
 
 | Bot | Token | Opened (UTC) | Move | Stake | Why it bought |
 | --- | --- | --- | ---: | ---: | --- |
-| A Volume Leader | AgenC | 16 Dec 12:13 | +31.3% | $99.33 | top-4 by 1h volume, +3% 1h, buys>sells · rug check ok (1/100 risk) |
-| D Range Breakout | PENGUIN | 16 Dec 12:03 | +12.8% | $100.00 | broke 2% above 3h range on 1.9x volume · rug check ok (1/100 risk) |
-| D Range Breakout | HODL | 16 Dec 12:03 | -0.7% | $86.27 | broke 24% above 3h range on 302.1x volume · rug check ok (1/100 risk) |
-| X Random Control | Punch | 16 Dec 11:23 | +0.5% | $96.57 | random pick · rug check ok (1/100 risk) |
-| X Random Control | mihao | 16 Dec 11:12 | -2.7% | $97.60 | random pick · rug check ok (1/100 risk) |
+| A Volume Leader | AgenC | 16 Dec 12:13 | +52.4% | $99.33 | top-4 by 1h volume, +3% 1h, buys>sells · rug check ok (1/100 risk) |
+| A Volume Leader | Pnut  | 16 Dec 12:43 | +0.0% | $101.63 | top-4 by 1h volume, +2% 1h, buys>sells · rug check ok (34/100 risk) |
+| D Range Breakout | PENGUIN | 16 Dec 12:03 | +11.4% | $100.00 | broke 2% above 3h range on 1.9x volume · rug check ok (1/100 risk) |
+| D Range Breakout | HODL | 16 Dec 12:03 | -1.9% | $86.27 | broke 24% above 3h range on 302.1x volume · rug check ok (1/100 risk) |
+| D Range Breakout | AgenC | 16 Dec 12:43 | +0.0% | $70.66 | broke 31% above 3h range on 8.1x volume · rug check ok (1/100 risk) |
+| F Bounce Back | TWO | 16 Dec 12:43 | +0.0% | $100.53 | -21% in 24h, selling has stopped, liquidity steady · rug check ok (1/100 risk) |
+| X Random Control | Punch | 16 Dec 11:23 | -4.6% | $96.57 | random pick · rug check ok (1/100 risk) |
+| X Random Control | mihao | 16 Dec 11:12 | -5.2% | $97.60 | random pick · rug check ok (1/100 risk) |
 
 ## Last 25 closed trades
 

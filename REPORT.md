@@ -2,7 +2,7 @@
 
 **FAKE MONEY ONLY.** No wallet, no exchange, no real trades. Prices are real (DexScreener).
 
-Updated: Wed 16 Dec 2026 16:55 UTC · Phase: **Weeks 1-2: tuning allowed** · Tracking 162 pairs (193 tokens)
+Updated: Wed 16 Dec 2026 17:05 UTC · Phase: **Weeks 1-2: tuning allowed** · Tracking 162 pairs (194 tokens)
 
 Costs counted on every trade: 1% fee each way, 0.5-6% slippage each way by liquidity, rugs = -100%.
 
@@ -12,13 +12,13 @@ Costs counted on every trade: 1% fee each way, 0.5-6% slippage each way by liqui
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | A Volume Leader | $1,044.29 | +4.4% | 0 | 3 | 67% | $+44.29 | $+14.15 | $14.24 | 0 | 1.6% |
 | B Survivor | $1,000.00 | +0.0% | 0 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 0.0% |
-| C Dip on Runner | $978.71 | -2.1% | 1 | 1 | 0% | $-19.24 | $-19.24 | $7.21 | 0 | 2.1% |
-| D Range Breakout | $982.09 | -1.8% | 1 | 3 | 33% | $-10.30 | $-16.45 | $15.53 | 0 | 2.4% |
+| C Dip on Runner | $979.68 | -2.0% | 1 | 1 | 0% | $-19.24 | $-19.24 | $7.21 | 0 | 2.1% |
+| D Range Breakout | $979.57 | -2.0% | 1 | 3 | 33% | $-10.30 | $-16.45 | $15.53 | 0 | 2.6% |
 | E Buy Pressure | $973.57 | -2.6% | 0 | 2 | 0% | $-26.43 | $-26.43 | $14.84 | 0 | 2.6% |
-| F Bounce Back | $967.50 | -3.2% | 3 | 2 | 50% | $-33.47 | $-38.77 | $14.50 | 0 | 5.9% |
+| F Bounce Back | $965.71 | -3.4% | 2 | 3 | 67% | $-19.61 | $-33.47 | $17.66 | 0 | 5.9% |
 | X Random Control | $932.62 | -6.7% | 0 | 6 | 0% | $-67.37 | $-67.37 | $32.25 | 0 | 7.1% |
 
-All 7 bots combined: $6,878.78 from $7,000 (-1.7%).
+All 7 bots combined: $6,875.44 from $7,000 (-1.8%).
 
 ## Weekly P&L (closed trades)
 
@@ -29,7 +29,7 @@ All 7 bots combined: $6,878.78 from $7,000 (-1.7%).
 | C Dip on Runner | $-19.24 |
 | D Range Breakout | $-10.30 |
 | E Buy Pressure | $-26.43 |
-| F Bounce Back | $-33.47 |
+| F Bounce Back | $-19.61 |
 | X Random Control | $-67.37 |
 
 ## Verdict (locked weeks 3-6 only)
@@ -42,16 +42,16 @@ Not judged yet. Results before the locked window don't count.
 
 | Bot | Token | Opened (UTC) | Move | Stake | Why it bought |
 | --- | --- | --- | ---: | ---: | --- |
-| C Dip on Runner | AgenC | 16 Dec 16:55 | +0.0% | $42.06 | 30% pullback from 24h high, volume fading, turning up · rug check ok (1/100 risk) |
-| D Range Breakout | JOB | 16 Dec 16:55 | +0.0% | $98.97 | broke 5% above 3h range on 6.4x volume · rug check ok (1/100 risk) |
-| F Bounce Back | Pnut  | 16 Dec 13:24 | +23.3% | $98.26 | -45% in 24h, selling has stopped, liquidity steady · rug check ok (34/100 risk) |
-| F Bounce Back | Punch | 16 Dec 14:54 | -8.5% | $96.02 | -19% in 24h, selling has stopped, liquidity steady · rug check ok (1/100 risk) |
-| F Bounce Back | CLAUDIA | 16 Dec 16:14 | +1.4% | $96.02 | -16% in 24h, selling has stopped, liquidity steady · rug check ok (1/100 risk) |
+| C Dip on Runner | AgenC | 16 Dec 16:55 | +2.4% | $42.06 | 30% pullback from 24h high, volume fading, turning up · rug check ok (1/100 risk) |
+| D Range Breakout | JOB | 16 Dec 16:55 | -2.8% | $98.97 | broke 5% above 3h range on 6.4x volume · rug check ok (1/100 risk) |
+| F Bounce Back | Punch | 16 Dec 14:54 | -5.9% | $96.02 | -19% in 24h, selling has stopped, liquidity steady · rug check ok (1/100 risk) |
+| F Bounce Back | CLAUDIA | 16 Dec 16:14 | +2.8% | $96.02 | -16% in 24h, selling has stopped, liquidity steady · rug check ok (1/100 risk) |
 
 ## Last 25 closed trades
 
 | Closed (UTC) | Bot | Token | P&L | Why in | Why out |
 | --- | --- | --- | ---: | --- | --- |
+| 16 Dec 17:05 | F Bounce Back | Pnut  | $+13.86 (+14%) | -45% in 24h, selling has stopped, liquidity steady · rug check ok (34/100 risk) | take profit +23% |
 | 16 Dec 16:55 | A Volume Leader | Pnut  | $+20.86 (+21%) | top-4 by 1h volume, +2% 1h, buys>sells · rug check ok (34/100 risk) | time stop +10% |
 | 16 Dec 15:54 | C Dip on Runner | JOB | $-19.24 (-19%) | 22% pullback from 24h high, volume fading, turning up · rug check ok (1/100 risk) | stop -11% |
 | 16 Dec 14:34 | D Range Breakout | HODL | $-12.04 (-14%) | broke 24% above 3h range on 302.1x volume · rug check ok (1/100 risk) | fell back into range -10% |

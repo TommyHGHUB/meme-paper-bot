@@ -1,4 +1,4 @@
-"""C: Dip on Runner. Buy a strong runner after a 20-50% pullback on fading volume, when it turns up."""
+"""C: Dip on Runner. Buy a strong runner after a 15-50% pullback on fading volume, when it turns up."""
 from .common import window, max_price, min_price, history_minutes, gain
 
 NAME = "C Dip on Runner"
@@ -6,13 +6,13 @@ MAX_POSITIONS = 3
 
 
 def should_enter(r, ctx):
-    if not (r["liq"] >= 100_000 and r["pc_h24"] >= 40 and r["age_h"] >= 12):
+    if not (r["liq"] >= 100_000 and r["pc_h24"] >= 25 and r["age_h"] >= 12):
         return None
     hist, now = ctx["hist"].get(r["pair"], []), ctx["now"]
     if history_minutes(hist, now) < 180:
         return None
     high = max_price(window(hist, 1440, 0, now))
-    if not high or not (0.50 * high <= r["price"] <= 0.80 * high):
+    if not high or not (0.50 * high <= r["price"] <= 0.85 * high):
         return None
     if r["vol_h1"] >= 1.2 * r["vol_h6"] / 6:
         return None  # selling not drying up

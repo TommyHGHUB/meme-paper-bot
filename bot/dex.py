@@ -82,6 +82,8 @@ def discover_active(hourly=False):
         if i:
             time.sleep(2.5)
         found |= gt_tokens(_gt_get(path))
+    time.sleep(2.5)  # young coins (for Survivor/Dip on Runner): pools from the last day or so that are already busy
+    found |= gt_tokens(_gt_get("/new_pools?page=1"), min_liq=30_000, min_vol=50_000)
     print(f"[gecko] {len(found)} active coins")
     return found
 

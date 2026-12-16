@@ -14,7 +14,7 @@ def should_enter(r, ctx):
         return None  # huge volume but price barely moving: classic wash-trading sign
     h1, m5 = ratio(r["b_h1"], r["s_h1"]), ratio(r["b_m5"], r["s_m5"])
     txns = r["b_h1"] + r["s_h1"]
-    if h1 >= 1.3 and m5 >= 1.3 and r["vol_h1"] >= 1.5 * r["vol_h6"] / 6 \
+    if h1 >= 1.2 and m5 >= 1.2 and r["vol_h1"] >= 1.2 * r["vol_h6"] / 6 \
             and txns and r["vol_h1"] / txns >= 75 and 2 <= r["pc_h1"] <= 40:
         return (f"buy/sell {h1:.1f}x (1h) {m5:.1f}x (5m), avg trade ${r['vol_h1'] / txns:.0f}", {"weak": 0})
     return None

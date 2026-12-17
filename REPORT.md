@@ -2,7 +2,7 @@
 
 **FAKE MONEY ONLY.** No wallet, no exchange, no real trades. Prices are real (DexScreener).
 
-Updated: Thu 17 Dec 2026 11:22 UTC · Phase: **Weeks 1-2: tuning allowed** · Tracking 179 pairs (211 tokens)
+Updated: Thu 17 Dec 2026 11:32 UTC · Phase: **Weeks 1-2: tuning allowed** · Tracking 179 pairs (211 tokens)
 
 Costs counted on every trade: 1% fee each way, 0.5-6% slippage each way by liquidity, rugs = -100%.
 
@@ -12,21 +12,21 @@ Costs counted on every trade: 1% fee each way, 0.5-6% slippage each way by liqui
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | A Volume Leader | $997.27 | -0.3% | 0 | 6 | 50% | $-2.72 | $-32.86 | $48.25 | 0 | 7.6% |
 | B Survivor | $987.68 | -1.2% | 0 | 1 | 0% | $-12.32 | $-12.32 | $9.60 | 0 | 1.2% |
-| C Dip on Runner | $907.51 | -9.2% | 1 | 3 | 0% | $-63.26 | $-63.26 | $23.19 | 0 | 9.2% |
+| C Dip on Runner | $907.42 | -9.3% | 0 | 4 | 0% | $-92.58 | $-92.58 | $36.98 | 0 | 9.3% |
 | D Range Breakout | $904.51 | -9.5% | 0 | 13 | 31% | $-95.49 | $-102.12 | $112.59 | 0 | 11.0% |
 | E Buy Pressure | $763.73 | -23.6% | 0 | 7 | 0% | $-236.27 | $-236.27 | $47.83 | 1 | 24.1% |
-| F Bounce Back | $946.68 | -5.3% | 3 | 8 | 62% | $-20.75 | $-34.61 | $59.08 | 0 | 7.3% |
-| G Big Coin Trend | $974.22 | -2.6% | 2 | 1 | 0% | $-4.89 | $-4.89 | $5.93 | 0 | 2.6% |
-| H Liquidity Inflow | $933.16 | -6.7% | 1 | 2 | 0% | $-70.81 | $-70.81 | $23.18 | 0 | 8.5% |
+| F Bounce Back | $949.91 | -5.0% | 3 | 8 | 62% | $-20.75 | $-34.61 | $59.08 | 0 | 7.3% |
+| G Big Coin Trend | $970.21 | -3.0% | 2 | 1 | 0% | $-4.89 | $-4.89 | $5.93 | 0 | 3.0% |
+| H Liquidity Inflow | $929.17 | -7.1% | 1 | 2 | 0% | $-70.81 | $-70.81 | $23.18 | 0 | 8.5% |
 | I Volume Shock | $793.31 | -20.7% | 0 | 2 | 0% | $-206.69 | $-206.69 | $10.78 | 1 | 20.7% |
 | J Uptrend Pullback | $1,009.53 | +1.0% | 0 | 2 | 100% | $+9.53 | $+3.64 | $21.05 | 0 | 2.7% |
 | K Crowd Arriving | $974.31 | -2.6% | 0 | 2 | 0% | $-25.69 | $-25.69 | $20.16 | 0 | 3.5% |
 | L Flash Dip | $995.08 | -0.5% | 0 | 1 | 0% | $-4.92 | $-4.92 | $4.72 | 0 | 1.1% |
-| M Steady Climber | $927.33 | -7.3% | 1 | 7 | 14% | $-70.06 | $-145.21 | $92.38 | 0 | 16.3% |
-| N Noob Trader | $838.41 | -16.2% | 3 | 6 | 17% | $-131.50 | $-139.48 | $60.77 | 0 | 18.1% |
-| X Random Control | $801.86 | -19.8% | 2 | 14 | 0% | $-165.51 | $-165.51 | $119.44 | 0 | 20.8% |
+| M Steady Climber | $925.53 | -7.4% | 1 | 7 | 14% | $-70.06 | $-145.21 | $92.38 | 0 | 16.3% |
+| N Noob Trader | $837.83 | -16.2% | 3 | 6 | 17% | $-131.50 | $-139.48 | $60.77 | 0 | 18.1% |
+| X Random Control | $801.03 | -19.9% | 2 | 14 | 0% | $-165.51 | $-165.51 | $119.44 | 0 | 20.8% |
 
-All 15 bots combined: $13,754.59 from $15,000 (-8.3%).
+All 15 bots combined: $13,746.52 from $15,000 (-8.4%).
 
 ## Weekly P&L (closed trades)
 
@@ -34,7 +34,7 @@ All 15 bots combined: $13,754.59 from $15,000 (-8.3%).
 | --- | ---: |
 | A Volume Leader | $-2.72 |
 | B Survivor | $-12.32 |
-| C Dip on Runner | $-63.26 |
+| C Dip on Runner | $-92.58 |
 | D Range Breakout | $-95.49 |
 | E Buy Pressure | $-236.27 |
 | F Bounce Back | $-20.75 |
@@ -58,24 +58,24 @@ Not judged yet. Results before the locked window don't count.
 
 | Bot | Token | Opened (UTC) | Move | Stake | Why it bought |
 | --- | --- | --- | ---: | ---: | --- |
-| C Dip on Runner | TETSUO | 17 Dec 05:29 | -8.6% | $187.35 | 34% pullback from 24h high, volume fading, turning up · rug check ok (1/100 risk) |
 | F Bounce Back | Punch | 17 Dec 07:50 | +1.0% | $194.27 | -22% in 24h, selling has stopped, liquidity steady · rug check ok (1/100 risk) |
-| F Bounce Back | HODL | 16 Dec 23:38 | +7.1% | $193.58 | -14% in 24h, selling has stopped, liquidity steady · rug check ok (1/100 risk) |
-| F Bounce Back | TWO | 17 Dec 10:11 | -4.6% | $193.03 | -33% in 24h, selling has stopped, liquidity steady · rug check ok (1/100 risk) |
-| G Big Coin Trend | PUMP | 17 Dec 03:59 | -1.0% | $199.02 | large coin trending: +9% 24h, +9% 6h, near 6h high · rug check ok (1/100 risk) |
-| G Big Coin Trend | Fartcoin  | 17 Dec 03:59 | -3.7% | $199.02 | large coin trending: +9% 24h, +6% 6h, near 6h high · rug check ok (1/100 risk) |
-| H Liquidity Inflow | PINO | 17 Dec 07:09 | +12.1% | $115.59 | pool liquidity +21% in 6h, price +39% · rug check ok (1/100 risk) |
-| M Steady Climber | mihao | 17 Dec 10:21 | +6.8% | $187.59 | higher every hour for 4h, +9% total, no jump over 15% · rug check ok (1/100 risk) |
-| N Noob Trader | PINO | 17 Dec 05:39 | +4.0% | $108.94 | FOMO: +98%, everyone on TikTok is buying · rug check ok (1/100 risk) |
-| N Noob Trader | HODL | 16 Dec 22:27 | +3.1% | $186.49 | "buy the dip": down 12% today, must be cheap · rug check ok (1/100 risk) |
-| N Noob Trader | TWO | 17 Dec 06:09 | -5.7% | $171.03 | "buy the dip": down 38% today, must be cheap · rug check ok (1/100 risk) |
-| X Random Control | JOB | 17 Dec 09:01 | -6.8% | $166.90 | random pick · rug check ok (1/100 risk) |
-| X Random Control | mihao | 17 Dec 10:01 | +2.2% | $165.17 | random pick · rug check ok (1/100 risk) |
+| F Bounce Back | HODL | 16 Dec 23:38 | +8.0% | $193.58 | -14% in 24h, selling has stopped, liquidity steady · rug check ok (1/100 risk) |
+| F Bounce Back | TWO | 17 Dec 10:11 | -3.7% | $193.03 | -33% in 24h, selling has stopped, liquidity steady · rug check ok (1/100 risk) |
+| G Big Coin Trend | PUMP | 17 Dec 03:59 | -1.1% | $199.02 | large coin trending: +9% 24h, +9% 6h, near 6h high · rug check ok (1/100 risk) |
+| G Big Coin Trend | Fartcoin  | 17 Dec 03:59 | -5.7% | $199.02 | large coin trending: +9% 24h, +6% 6h, near 6h high · rug check ok (1/100 risk) |
+| H Liquidity Inflow | PINO | 17 Dec 07:09 | +8.3% | $115.59 | pool liquidity +21% in 6h, price +39% · rug check ok (1/100 risk) |
+| M Steady Climber | mihao | 17 Dec 10:21 | +5.8% | $187.59 | higher every hour for 4h, +9% total, no jump over 15% · rug check ok (1/100 risk) |
+| N Noob Trader | PINO | 17 Dec 05:39 | +0.6% | $108.94 | FOMO: +98%, everyone on TikTok is buying · rug check ok (1/100 risk) |
+| N Noob Trader | HODL | 16 Dec 22:27 | +3.9% | $186.49 | "buy the dip": down 12% today, must be cheap · rug check ok (1/100 risk) |
+| N Noob Trader | TWO | 17 Dec 06:09 | -4.8% | $171.03 | "buy the dip": down 38% today, must be cheap · rug check ok (1/100 risk) |
+| X Random Control | JOB | 17 Dec 09:01 | -6.3% | $166.90 | random pick · rug check ok (1/100 risk) |
+| X Random Control | mihao | 17 Dec 10:01 | +1.2% | $165.17 | random pick · rug check ok (1/100 risk) |
 
 ## Last 25 closed trades
 
 | Closed (UTC) | Bot | Token | P&L | Why in | Why out |
 | --- | --- | --- | ---: | --- | --- |
+| 17 Dec 11:32 | C Dip on Runner | TETSUO | $-29.32 (-16%) | 34% pullback from 24h high, volume fading, turning up · rug check ok (1/100 risk) | stop -9% |
 | 17 Dec 11:12 | M Steady Climber | CBUCKS | $-18.25 (-9%) | higher every hour for 4h, +16% total, no jump over 15% · rug check ok (1/100 risk) | broke the staircase -3% |
 | 17 Dec 10:42 | D Range Breakout | mihao | $-12.93 (-7%) | broke 1% above 3h range on 4.2x volume · rug check ok (1/100 risk) | time stop +1% |
 | 17 Dec 10:42 | A Volume Leader | Fartcoin  | $+1.48 (+1%) | top-5 by 1h volume, +2% 1h, buys>sells · rug check ok (1/100 risk) | time stop +4% |
@@ -100,6 +100,5 @@ Not judged yet. Results before the locked window don't count.
 | 17 Dec 04:49 | D Range Breakout | Fartcoin  | $+4.45 (+3%) | broke 1% above 3h range on 2.0x volume · rug check ok (1/100 risk) | target hit +6% |
 | 17 Dec 03:59 | E Buy Pressure | CATE | $-4.94 (-3%) | buy/sell 1.6x (1h) 2.0x (5m), avg trade $147 · rug check ok (1/100 risk) | time stop +1% |
 | 17 Dec 03:58 | X Random Control | GIGA | $-7.72 (-4%) | random pick · rug check ok (1/100 risk) | random hold over |
-| 17 Dec 03:48 | D Range Breakout | FLOAT | $+2.40 (+1%) | broke 2% above 3h range on 3.4x volume · rug check ok (1/100 risk) | target hit +5% |
 
 Full trade log: `data/trades.csv`. Balance history: `data/equity.csv`.

@@ -11,7 +11,7 @@ MAX_POSITIONS = 3
 def should_enter(r, ctx):
     if not (75_000 <= r["liq"] <= 3_000_000 and r["age_h"] >= 24 and r["mcap"] >= 500e3):
         return None
-    if not (-50 <= r["pc_h24"] <= -12 and r["pc_h1"] >= 0 and r["pc_m5"] >= 0):
+    if not (-50 <= r["pc_h24"] <= -12 and r["pc_h1"] >= 1 and r["pc_m5"] >= 0):
         return None
     prev = row_ago(ctx["hist"].get(r["pair"], []), 60, ctx["now"])
     if prev and r["s_h1"] > prev["s_h1"]:

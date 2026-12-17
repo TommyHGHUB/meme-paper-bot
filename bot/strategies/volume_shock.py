@@ -12,7 +12,7 @@ def should_enter(r, ctx):
     if len(base) < 6:
         return None
     avg = sum(x["vol_m5"] for x in base) / len(base)
-    if r["vol_m5"] >= max(3 * avg, 3_000) and 1.5 <= r["pc_m5"] <= 15 and r["b_m5"] >= 1.3 * max(r["s_m5"], 1):
+    if r["vol_m5"] >= max(3 * avg, 3_000) and 1.5 <= r["pc_m5"] <= 15 and r["s_m5"] >= 1 and r["b_m5"] >= 1.3 * r["s_m5"]:
         return (f"5m volume {r['vol_m5'] / max(avg, 1):.1f}x normal, +{r['pc_m5']:.0f}% in 5m, buyers {r['b_m5']:.0f} vs {r['s_m5']:.0f}", {})
     return None
 

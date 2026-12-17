@@ -104,7 +104,8 @@ def safe(r):
     """Filters every bot shares: enough liquidity, not a fragile pool, not mid pump-and-dump, not a copycat."""
     return (r["liq"] >= config.MIN_LIQUIDITY and r["mcap"] > 0
             and r["liq"] / r["mcap"] >= config.MIN_LIQ_TO_MCAP and r["pc_h24"] < config.MAX_PUMP_24H
-            and r["liq"] >= _TOP_LIQ.get(r["sym"].upper(), 0))
+            and r["liq"] >= _TOP_LIQ.get(r["sym"].upper(), 0)
+            and not (r["b_h1"] >= 20 and r["s_h1"] < 0.1 * r["b_h1"]))  # one-way buying, nobody selling: honeypot sign
 
 
 def size_factor(hist):

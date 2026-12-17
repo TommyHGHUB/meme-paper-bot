@@ -12,7 +12,7 @@ def should_enter(r, ctx):
     if not old or not old["liq"] or not old["price"]:
         return None
     lg, pg = r["liq"] / old["liq"] - 1, r["price"] / old["price"] - 1
-    if lg >= 0.20 and 0.05 <= pg <= 0.60 and ratio(r["b_h1"], r["s_h1"]) >= 1.0:
+    if lg >= 0.20 and 0.05 <= pg <= 0.40 and ratio(r["b_h1"], r["s_h1"]) >= 1.0:
         return (f"pool liquidity +{lg:.0%} in 6h, price +{pg:.0%}", {})
     return None
 
@@ -20,5 +20,5 @@ def should_enter(r, ctx):
 def should_exit(pos, r, ctx):
     if r["liq"] < pos["entry_liq"] * 0.85:
         return f"liquidity leaving {gain(pos, r['price']):+.0%}", 1.0
-    reason = standard_exits(pos, r, ctx["now"], tp=0.25, sl=0.12, max_hold_min=12 * 60)
+    reason = standard_exits(pos, r, ctx["now"], tp=0.25, sl=0.12, max_hold_min=12 * 60, trail_after=0.10, trail_pct=0.08)
     return (reason, 1.0) if reason else None

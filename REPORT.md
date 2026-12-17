@@ -22,11 +22,11 @@ Costs counted on every trade: 1% fee each way, 0.5-6% slippage each way by liqui
 | J Uptrend Pullback | $1,000.36 | +0.0% | 1 | 1 | 100% | $+3.64 | $+0.00 | $16.18 | 0 | 2.7% |
 | K Crowd Arriving | $1,000.00 | +0.0% | 0 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 0.0% |
 | L Flash Dip | $990.85 | -0.9% | 1 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 1.1% |
-| M Steady Climber | $1,013.81 | +1.4% | 2 | 2 | 0% | $-55.55 | $-55.55 | $26.22 | 0 | 7.7% |
+| M Steady Climber | $1,012.53 | +1.3% | 2 | 2 | 0% | $-55.55 | $-55.55 | $26.22 | 0 | 7.8% |
 | N Noob Trader | $886.05 | -11.4% | 3 | 3 | 33% | $-59.14 | $-67.12 | $29.08 | 0 | 12.3% |
 | X Random Control | $891.57 | -10.8% | 1 | 8 | 0% | $-97.97 | $-97.97 | $59.80 | 0 | 11.1% |
 
-All 15 bots combined: $14,233.10 from $15,000 (-5.1%).
+All 15 bots combined: $14,231.82 from $15,000 (-5.1%).
 
 ## Weekly P&L (closed trades)
 
@@ -66,7 +66,7 @@ Not judged yet. Results before the locked window don't count.
 | J Uptrend Pullback | Fartcoin  | 16 Dec 23:38 | +0.9% | $159.41 | +8% on the day, dipped -2% in 1h, turning up · rug check ok (1/100 risk) |
 | L Flash Dip | Fartcoin  | 16 Dec 22:47 | -2.9% | $159.82 | -17% in 1h on a big coin, selling stopped · rug check ok (1/100 risk) |
 | M Steady Climber | Pnut  | 16 Dec 17:55 | +49.9% | $200.00 | higher every hour for 4h, +22% total, no jump over 15% · rug check ok (23/100 risk) |
-| M Steady Climber | TWO | 17 Dec 00:38 | +0.0% | $204.60 | higher every hour for 4h, +14% total, no jump over 15% · rug check ok (1/100 risk) |
+| M Steady Climber | TWO | 17 Dec 00:38 | -0.7% | $204.60 | higher every hour for 4h, +14% total, no jump over 15% · rug check ok (1/100 risk) |
 | N Noob Trader | TETSUO | 16 Dec 17:45 | -15.5% | $114.71 | FOMO: +140%, everyone on TikTok is buying · rug check ok (1/100 risk) |
 | N Noob Trader | Punch | 16 Dec 23:18 | -1.7% | $180.12 | "buy the dip": down 17% today, must be cheap · rug check ok (1/100 risk) |
 | N Noob Trader | HODL | 16 Dec 22:27 | -2.2% | $186.49 | "buy the dip": down 12% today, must be cheap · rug check ok (1/100 risk) |

@@ -2,9 +2,7 @@
  "bots": {
   "A Volume Leader": {
    "cash": 929.849089395374,
-   "cooldown": {
-    "6d9fD5SxvN4DAG4SHQD8pebm8TM6XeSbYezPDjdapump": 1797536665
-   },
+   "cooldown": {},
    "day": 20804,
    "day_start": 1044.2863137988359,
    "orders": [],
@@ -40,9 +38,9 @@
      "entry_mcap": 3338729,
      "entry_price": 0.003613,
      "fee_in": 1.6994159447818744,
-     "last_liq": 143318,
-     "last_price": 0.003437,
-     "last_seen": 1797546921,
+     "last_liq": 143885,
+     "last_price": 0.003466,
+     "last_seen": 1797547521,
      "meta": {
       "stop": 0.0032831999999999996,
       "target": 0.0044156
@@ -63,9 +61,9 @@
      "entry_mcap": 2228373,
      "entry_price": 0.002228,
      "fee_in": 0.9863136737300563,
-     "last_liq": 155475,
-     "last_price": 0.002343,
-     "last_seen": 1797546921,
+     "last_liq": 155400,
+     "last_price": 0.002337,
+     "last_seen": 1797547521,
      "meta": {
       "stop": 0.0019482000000000002,
       "target": 0.0030942000000000005
@@ -109,11 +107,11 @@
      "entry_mcap": 4339620,
      "entry_price": 0.00434,
      "fee_in": 1.4673873200361784,
-     "last_liq": 279369,
-     "last_price": 0.004264,
-     "last_seen": 1797546921,
+     "last_liq": 279666,
+     "last_price": 0.004272,
+     "last_seen": 1797547521,
      "meta": {
-      "weak": 0
+      "weak": 1
      },
      "opened": 1797543895,
      "peak": 0.00434,
@@ -128,13 +126,24 @@
    "streak": 1
   },
   "F Bounce Back": {
-   "cash": 518.7695129460487,
+   "cash": 402.948949600858,
    "cooldown": {
     "9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump": 1797544495
    },
    "day": 20804,
    "day_start": 958.2879477192578,
-   "orders": [],
+   "orders": [
+    {
+     "decided": 1797547521,
+     "meta": {},
+     "pair": "CbKy3PzQogvsYe5TyBPd2edUYVJrtXf1KXmQE2WGzK9n",
+     "reason": "-17% in 24h, selling has stopped, liquidity steady \u00b7 rug check ok (1/100 risk)",
+     "side": "buy",
+     "signal_price": 0.002337,
+     "sym": "NOAH",
+     "usd": 115.82056334519073
+    }
+   ],
    "positions": {
     "4AZRPNEfCJ7iw28rJu5aUyeQhYcvdcNm8cswyL51AY9i": {
      "cost": 174.64826885494054,
@@ -143,9 +152,9 @@
      "entry_mcap": 6353433,
      "entry_price": 0.006354,
      "fee_in": 1.703885549804298,
-     "last_liq": 942118,
-     "last_price": 0.006926,
-     "last_seen": 1797546921,
+     "last_liq": 944050,
+     "last_price": 0.006953,
+     "last_seen": 1797547521,
      "meta": {},
      "opened": 1797527608,
      "peak": 0.00706,
@@ -165,7 +174,7 @@
      "fee_in": 1.703795229049232,
      "last_liq": 282594,
      "last_price": 0.005024,
-     "last_seen": 1797546921,
+     "last_seen": 1797547521,
      "meta": {},
      "opened": 1797522208,
      "peak": 0.005035,
@@ -195,9 +204,9 @@
      "entry_mcap": 89426916,
      "entry_price": 0.08942,
      "fee_in": 1.918925130624745,
-     "last_liq": 2425471,
-     "last_price": 0.0945,
-     "last_seen": 1797546921,
+     "last_liq": 2423338,
+     "last_price": 0.0944,
+     "last_seen": 1797547521,
      "meta": {},
      "opened": 1797520380,
      "peak": 0.09855,
@@ -250,9 +259,9 @@
      "entry_mcap": 13012153,
      "entry_price": 0.01375,
      "fee_in": 1.598265215292723,
-     "last_liq": 531930,
-     "last_price": 0.01298,
-     "last_seen": 1797546921,
+     "last_liq": 529419,
+     "last_price": 0.01287,
+     "last_seen": 1797547521,
      "meta": {},
      "opened": 1797540265,
      "peak": 0.01398,
@@ -306,9 +315,9 @@
      "entry_mcap": 20384325,
      "entry_price": 0.0204,
      "fee_in": 1.8428115375582517,
-     "last_liq": 1561620,
-     "last_price": 0.01918,
-     "last_seen": 1797546921,
+     "last_liq": 1559425,
+     "last_price": 0.01914,
+     "last_seen": 1797547521,
      "meta": {},
      "opened": 1797532435,
      "peak": 0.0204,
@@ -326,9 +335,9 @@
      "entry_mcap": 93883589,
      "entry_price": 0.09388,
      "fee_in": 1.836971020177096,
-     "last_liq": 2425471,
-     "last_price": 0.0945,
-     "last_seen": 1797546921,
+     "last_liq": 2423338,
+     "last_price": 0.0944,
+     "last_seen": 1797547521,
      "meta": {},
      "opened": 1797530636,
      "peak": 0.09855,
@@ -344,9 +353,7 @@
   },
   "N Noob Trader": {
    "cash": 478.7655624270302,
-   "cooldown": {
-    "6d9fD5SxvN4DAG4SHQD8pebm8TM6XeSbYezPDjdapump": 1797536665
-   },
+   "cooldown": {},
    "day": 20804,
    "day_start": 878.9689553702885,
    "orders": [],
@@ -359,9 +366,9 @@
      "entry_mcap": 277229,
      "entry_price": 0.0002781,
      "fee_in": 1.6130499981436432,
-     "last_liq": 52753,
-     "last_price": 0.0002602,
-     "last_seen": 1797546921,
+     "last_liq": 52983,
+     "last_price": 0.0002627,
+     "last_seen": 1797547521,
      "meta": {},
      "opened": 1797516181,
      "peak": 0.0002839,
@@ -379,9 +386,9 @@
      "entry_mcap": 3033006,
      "entry_price": 0.003033,
      "fee_in": 1.5753325104946754,
-     "last_liq": 207805,
-     "last_price": 0.002729,
-     "last_seen": 1797546921,
+     "last_liq": 210787,
+     "last_price": 0.002808,
+     "last_seen": 1797547521,
      "meta": {},
      "opened": 1797531235,
      "peak": 0.003033,
@@ -406,6 +413,6 @@
    "streak": 1
   }
  },
- "breadth": 0.17,
- "last_run": 1797546921
+ "breadth": 0.78,
+ "last_run": 1797547521
 }

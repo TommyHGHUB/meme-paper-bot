@@ -2,7 +2,7 @@
 
 **FAKE MONEY ONLY.** No wallet, no exchange, no real trades. Prices are real (DexScreener).
 
-Updated: Thu 17 Dec 2026 00:18 UTC · Phase: **Weeks 1-2: tuning allowed** · Tracking 190 pairs (219 tokens)
+Updated: Thu 17 Dec 2026 00:28 UTC · Phase: **Weeks 1-2: tuning allowed** · Tracking 189 pairs (222 tokens)
 
 Costs counted on every trade: 1% fee each way, 0.5-6% slippage each way by liquidity, rugs = -100%.
 
@@ -12,21 +12,21 @@ Costs counted on every trade: 1% fee each way, 0.5-6% slippage each way by liqui
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | A Volume Leader | $1,044.29 | +4.4% | 0 | 3 | 67% | $+44.29 | $+14.15 | $14.24 | 0 | 1.6% |
 | B Survivor | $1,000.00 | +0.0% | 0 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 0.0% |
-| C Dip on Runner | $947.80 | -5.2% | 1 | 2 | 0% | $-29.82 | $-29.82 | $9.04 | 0 | 5.3% |
+| C Dip on Runner | $948.35 | -5.2% | 1 | 2 | 0% | $-29.82 | $-29.82 | $9.04 | 0 | 5.3% |
 | D Range Breakout | $980.13 | -2.0% | 0 | 6 | 33% | $-19.87 | $-26.50 | $34.66 | 0 | 3.9% |
 | E Buy Pressure | $775.44 | -22.5% | 0 | 5 | 0% | $-224.57 | $-224.57 | $31.17 | 1 | 22.5% |
-| F Bounce Back | $952.26 | -4.8% | 3 | 6 | 67% | $-21.77 | $-35.63 | $39.74 | 0 | 7.3% |
+| F Bounce Back | $952.73 | -4.7% | 3 | 6 | 67% | $-21.77 | $-35.63 | $39.74 | 0 | 7.3% |
 | G Big Coin Trend | $995.11 | -0.5% | 0 | 1 | 0% | $-4.89 | $-4.89 | $5.93 | 0 | 0.6% |
-| H Liquidity Inflow | $950.68 | -4.9% | 1 | 1 | 0% | $-40.00 | $-40.00 | $14.36 | 0 | 6.2% |
+| H Liquidity Inflow | $950.52 | -4.9% | 1 | 1 | 0% | $-40.00 | $-40.00 | $14.36 | 0 | 6.2% |
 | I Volume Shock | $793.31 | -20.7% | 0 | 2 | 0% | $-206.69 | $-206.69 | $10.78 | 1 | 20.7% |
-| J Uptrend Pullback | $1,001.50 | +0.2% | 1 | 1 | 100% | $+3.64 | $+0.00 | $16.18 | 0 | 2.7% |
+| J Uptrend Pullback | $1,000.54 | +0.1% | 1 | 1 | 100% | $+3.64 | $+0.00 | $16.18 | 0 | 2.7% |
 | K Crowd Arriving | $1,000.00 | +0.0% | 0 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 0.0% |
-| L Flash Dip | $991.95 | -0.8% | 1 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 1.1% |
-| M Steady Climber | $1,025.74 | +2.6% | 3 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 6.6% |
-| N Noob Trader | $879.01 | -12.1% | 3 | 3 | 33% | $-59.14 | $-67.12 | $29.08 | 0 | 12.1% |
+| L Flash Dip | $991.02 | -0.9% | 1 | 0 | 0% | $+0.00 | $+0.00 | $0.00 | 0 | 1.1% |
+| M Steady Climber | $1,023.00 | +2.3% | 2 | 1 | 0% | $-31.38 | $-31.38 | $16.13 | 0 | 6.8% |
+| N Noob Trader | $877.23 | -12.3% | 3 | 3 | 33% | $-59.14 | $-67.12 | $29.08 | 0 | 12.3% |
 | X Random Control | $888.73 | -11.1% | 1 | 8 | 0% | $-97.97 | $-97.97 | $59.80 | 0 | 11.1% |
 
-All 15 bots combined: $14,225.95 from $15,000 (-5.2%).
+All 15 bots combined: $14,220.40 from $15,000 (-5.2%).
 
 ## Weekly P&L (closed trades)
 
@@ -44,7 +44,7 @@ All 15 bots combined: $14,225.95 from $15,000 (-5.2%).
 | J Uptrend Pullback | $+3.64 |
 | K Crowd Arriving | $+0.00 |
 | L Flash Dip | $+0.00 |
-| M Steady Climber | $+0.00 |
+| M Steady Climber | $-31.38 |
 | N Noob Trader | $-59.14 |
 | X Random Control | $-97.97 |
 
@@ -58,25 +58,25 @@ Not judged yet. Results before the locked window don't count.
 
 | Bot | Token | Opened (UTC) | Move | Stake | Why it bought |
 | --- | --- | --- | ---: | ---: | --- |
-| C Dip on Runner | TETSUO | 16 Dec 21:57 | -4.2% | $194.04 | 26% pullback from 24h high, volume fading, turning up · rug check ok (1/100 risk) |
+| C Dip on Runner | TETSUO | 16 Dec 21:57 | -3.9% | $194.04 | 26% pullback from 24h high, volume fading, turning up · rug check ok (1/100 risk) |
 | F Bounce Back | Pnut  | 16 Dec 21:16 | -3.8% | $76.96 | -40% in 24h, selling has stopped, liquidity steady · rug check ok (23/100 risk) |
-| F Bounce Back | HODL | 16 Dec 23:38 | +1.2% | $193.58 | -14% in 24h, selling has stopped, liquidity steady · rug check ok (1/100 risk) |
-| F Bounce Back | mihao | 16 Dec 17:55 | +1.4% | $190.37 | -15% in 24h, selling has stopped, liquidity steady · rug check ok (1/100 risk) |
-| H Liquidity Inflow | Pnut  | 17 Dec 00:08 | +0.0% | $192.00 | pool liquidity +25% in 6h, price +51% · rug check ok (22/100 risk) |
-| J Uptrend Pullback | Fartcoin  | 16 Dec 23:38 | +1.7% | $159.41 | +8% on the day, dipped -2% in 1h, turning up · rug check ok (1/100 risk) |
-| L Flash Dip | Fartcoin  | 16 Dec 22:47 | -2.1% | $159.82 | -17% in 1h on a big coin, selling stopped · rug check ok (1/100 risk) |
-| M Steady Climber | Pnut  | 16 Dec 17:55 | +48.7% | $200.00 | higher every hour for 4h, +22% total, no jump over 15% · rug check ok (23/100 risk) |
-| M Steady Climber | CLAUDIA | 16 Dec 21:06 | -7.7% | $214.04 | higher every hour for 4h, +15% total, no jump over 15% · rug check ok (1/100 risk) |
-| M Steady Climber | mihao | 16 Dec 20:56 | -7.1% | $217.62 | higher every hour for 4h, +9% total, no jump over 15% · rug check ok (1/100 risk) |
-| N Noob Trader | TETSUO | 16 Dec 17:45 | -19.7% | $114.71 | FOMO: +140%, everyone on TikTok is buying · rug check ok (1/100 risk) |
-| N Noob Trader | Punch | 16 Dec 23:18 | -2.8% | $180.12 | "buy the dip": down 17% today, must be cheap · rug check ok (1/100 risk) |
-| N Noob Trader | HODL | 16 Dec 22:27 | -2.6% | $186.49 | "buy the dip": down 12% today, must be cheap · rug check ok (1/100 risk) |
+| F Bounce Back | HODL | 16 Dec 23:38 | +1.7% | $193.58 | -14% in 24h, selling has stopped, liquidity steady · rug check ok (1/100 risk) |
+| F Bounce Back | mihao | 16 Dec 17:55 | +1.2% | $190.37 | -15% in 24h, selling has stopped, liquidity steady · rug check ok (1/100 risk) |
+| H Liquidity Inflow | Pnut  | 17 Dec 00:08 | -0.1% | $192.00 | pool liquidity +25% in 6h, price +51% · rug check ok (22/100 risk) |
+| J Uptrend Pullback | Fartcoin  | 16 Dec 23:38 | +1.0% | $159.41 | +8% on the day, dipped -2% in 1h, turning up · rug check ok (1/100 risk) |
+| L Flash Dip | Fartcoin  | 16 Dec 22:47 | -2.7% | $159.82 | -17% in 1h on a big coin, selling stopped · rug check ok (1/100 risk) |
+| M Steady Climber | Pnut  | 16 Dec 17:55 | +48.6% | $200.00 | higher every hour for 4h, +22% total, no jump over 15% · rug check ok (23/100 risk) |
+| M Steady Climber | CLAUDIA | 16 Dec 21:06 | -8.8% | $214.04 | higher every hour for 4h, +15% total, no jump over 15% · rug check ok (1/100 risk) |
+| N Noob Trader | TETSUO | 16 Dec 17:45 | -19.4% | $114.71 | FOMO: +140%, everyone on TikTok is buying · rug check ok (1/100 risk) |
+| N Noob Trader | Punch | 16 Dec 23:18 | -4.5% | $180.12 | "buy the dip": down 17% today, must be cheap · rug check ok (1/100 risk) |
+| N Noob Trader | HODL | 16 Dec 22:27 | -2.2% | $186.49 | "buy the dip": down 12% today, must be cheap · rug check ok (1/100 risk) |
 | X Random Control | LC | 16 Dec 22:17 | +0.5% | $183.43 | random pick · rug check ok (1/100 risk) |
 
 ## Last 25 closed trades
 
 | Closed (UTC) | Bot | Token | P&L | Why in | Why out |
 | --- | --- | --- | ---: | --- | --- |
+| 17 Dec 00:28 | M Steady Climber | mihao | $-31.38 (-14%) | higher every hour for 4h, +9% total, no jump over 15% · rug check ok (1/100 risk) | broke the staircase -7% |
 | 16 Dec 23:48 | X Random Control | TETSUO | $-13.32 (-8%) | random pick · rug check ok (1/100 risk) | random hold over |
 | 16 Dec 23:38 | J Uptrend Pullback | CBUCKS | $+3.64 (+2%) | +8% on the day, dipped -3% in 1h, turning up · rug check ok (1/100 risk) | take profit +12% |
 | 16 Dec 22:58 | N Noob Trader | AgenC | $-21.40 (-23%) | FOMO: +76%, everyone on TikTok is buying · rug check ok (1/100 risk) | panic-sold a red candle -19% |
@@ -101,6 +101,5 @@ Not judged yet. Results before the locked window don't count.
 | 16 Dec 16:55 | A Volume Leader | Pnut  | $+20.86 (+21%) | top-4 by 1h volume, +2% 1h, buys>sells · rug check ok (34/100 risk) | time stop +10% |
 | 16 Dec 15:54 | C Dip on Runner | JOB | $-19.24 (-19%) | 22% pullback from 24h high, volume fading, turning up · rug check ok (1/100 risk) | stop -11% |
 | 16 Dec 14:34 | D Range Breakout | HODL | $-12.04 (-14%) | broke 24% above 3h range on 302.1x volume · rug check ok (1/100 risk) | fell back into range -10% |
-| 16 Dec 14:04 | X Random Control | mihao | $-12.88 (-13%) | random pick · rug check ok (1/100 risk) | random hold over |
 
 Full trade log: `data/trades.csv`. Balance history: `data/equity.csv`.

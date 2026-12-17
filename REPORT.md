@@ -2,7 +2,7 @@
 
 **FAKE MONEY ONLY.** No wallet, no exchange, no real trades. Prices are real (DexScreener).
 
-Updated: Thu 17 Dec 2026 09:00 UTC · Phase: **Weeks 1-2: tuning allowed** · Tracking 181 pairs (211 tokens)
+Updated: Thu 17 Dec 2026 09:01 UTC · Phase: **Weeks 1-2: tuning allowed** · Tracking 180 pairs (211 tokens)
 
 Costs counted on every trade: 1% fee each way, 0.5-6% slippage each way by liquidity, rugs = -100%.
 
@@ -24,9 +24,9 @@ Costs counted on every trade: 1% fee each way, 0.5-6% slippage each way by liqui
 | L Flash Dip | $995.08 | -0.5% | 0 | 1 | 0% | $-4.92 | $-4.92 | $4.72 | 0 | 1.1% |
 | M Steady Climber | $939.89 | -6.0% | 1 | 6 | 17% | $-51.81 | $-126.96 | $77.17 | 0 | 14.7% |
 | N Noob Trader | $833.33 | -16.7% | 3 | 6 | 17% | $-131.50 | $-139.48 | $60.77 | 0 | 18.1% |
-| X Random Control | $834.48 | -16.6% | 0 | 14 | 0% | $-165.51 | $-165.51 | $119.44 | 0 | 16.8% |
+| X Random Control | $821.64 | -17.8% | 1 | 14 | 0% | $-165.51 | $-165.51 | $119.44 | 0 | 17.8% |
 
-All 15 bots combined: $13,827.07 from $15,000 (-7.8%).
+All 15 bots combined: $13,814.23 from $15,000 (-7.9%).
 
 ## Weekly P&L (closed trades)
 
@@ -72,6 +72,7 @@ Not judged yet. Results before the locked window don't count.
 | N Noob Trader | PINO | 17 Dec 05:39 | +0.2% | $108.94 | FOMO: +98%, everyone on TikTok is buying · rug check ok (1/100 risk) |
 | N Noob Trader | HODL | 16 Dec 22:27 | -0.3% | $186.49 | "buy the dip": down 12% today, must be cheap · rug check ok (1/100 risk) |
 | N Noob Trader | TWO | 17 Dec 06:09 | -2.7% | $171.03 | "buy the dip": down 38% today, must be cheap · rug check ok (1/100 risk) |
+| X Random Control | JOB | 17 Dec 09:01 | +0.0% | $166.90 | random pick · rug check ok (1/100 risk) |
 
 ## Last 25 closed trades
 

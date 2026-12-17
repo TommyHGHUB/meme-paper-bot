@@ -2,7 +2,7 @@
 
 **FAKE MONEY ONLY.** No wallet, no exchange, no real trades. Prices are real (DexScreener).
 
-Updated: Thu 17 Dec 2026 14:23 UTC · Phase: **Weeks 1-2: tuning allowed** · Tracking 185 pairs (214 tokens)
+Updated: Thu 17 Dec 2026 14:33 UTC · Phase: **Weeks 1-2: tuning allowed** · Tracking 185 pairs (215 tokens)
 
 Costs counted on every trade: 1% fee each way, 0.5-6% slippage each way by liquidity, rugs = -100%.
 
@@ -10,23 +10,23 @@ Costs counted on every trade: 1% fee each way, 0.5-6% slippage each way by liqui
 
 | Bot | Balance | Return | Open | Closed trades | Win rate | Net P&L | P&L without best trade | Costs paid | Rugs | Max drawdown |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| A Volume Leader | $997.27 | -0.3% | 0 | 6 | 50% | $-2.72 | $-32.86 | $48.25 | 0 | 7.6% |
+| A Volume Leader | $991.37 | -0.9% | 1 | 6 | 50% | $-2.72 | $-32.86 | $48.25 | 0 | 7.6% |
 | B Survivor | $987.68 | -1.2% | 0 | 1 | 0% | $-12.32 | $-12.32 | $9.60 | 0 | 1.2% |
 | C Dip on Runner | $907.42 | -9.3% | 0 | 4 | 0% | $-92.58 | $-92.58 | $36.98 | 0 | 9.3% |
 | D Range Breakout | $904.51 | -9.5% | 0 | 13 | 31% | $-95.49 | $-102.12 | $112.59 | 0 | 11.0% |
 | E Buy Pressure | $763.73 | -23.6% | 0 | 7 | 0% | $-236.27 | $-236.27 | $47.83 | 1 | 24.1% |
-| F Bounce Back | $878.67 | -12.1% | 2 | 10 | 50% | $-85.62 | $-99.48 | $81.54 | 0 | 12.7% |
-| G Big Coin Trend | $973.10 | -2.7% | 1 | 2 | 0% | $-19.05 | $-19.05 | $11.69 | 0 | 3.0% |
+| F Bounce Back | $876.45 | -12.4% | 2 | 10 | 50% | $-85.62 | $-99.48 | $81.54 | 0 | 13.0% |
+| G Big Coin Trend | $971.81 | -2.8% | 1 | 2 | 0% | $-19.05 | $-19.05 | $11.69 | 0 | 3.0% |
 | H Liquidity Inflow | $928.64 | -7.1% | 0 | 3 | 0% | $-71.36 | $-71.36 | $32.42 | 0 | 8.5% |
-| I Volume Shock | $797.85 | -20.2% | 1 | 2 | 0% | $-206.69 | $-206.69 | $10.78 | 1 | 21.4% |
-| J Uptrend Pullback | $988.87 | -1.1% | 1 | 2 | 100% | $+9.53 | $+3.64 | $21.05 | 0 | 2.7% |
+| I Volume Shock | $796.78 | -20.3% | 1 | 2 | 0% | $-206.69 | $-206.69 | $10.78 | 1 | 21.4% |
+| J Uptrend Pullback | $990.94 | -0.9% | 1 | 2 | 100% | $+9.53 | $+3.64 | $21.05 | 0 | 2.7% |
 | K Crowd Arriving | $974.31 | -2.6% | 0 | 2 | 0% | $-25.69 | $-25.69 | $20.16 | 0 | 3.5% |
-| L Flash Dip | $996.46 | -0.4% | 1 | 1 | 0% | $-4.92 | $-4.92 | $4.72 | 0 | 1.4% |
-| M Steady Climber | $922.08 | -7.8% | 1 | 7 | 14% | $-70.06 | $-145.21 | $92.38 | 0 | 16.4% |
-| N Noob Trader | $821.70 | -17.8% | 3 | 7 | 29% | $-121.70 | $-131.50 | $69.91 | 0 | 19.2% |
+| L Flash Dip | $996.79 | -0.3% | 1 | 1 | 0% | $-4.92 | $-4.92 | $4.72 | 0 | 1.4% |
+| M Steady Climber | $920.81 | -7.9% | 1 | 7 | 14% | $-70.06 | $-145.21 | $92.38 | 0 | 16.4% |
+| N Noob Trader | $827.19 | -17.3% | 3 | 7 | 29% | $-121.70 | $-131.50 | $69.91 | 0 | 19.2% |
 | X Random Control | $804.59 | -19.5% | 0 | 16 | 0% | $-195.39 | $-195.39 | $144.80 | 0 | 20.8% |
 
-All 15 bots combined: $13,646.88 from $15,000 (-9.0%).
+All 15 bots combined: $13,643.02 from $15,000 (-9.0%).
 
 ## Weekly P&L (closed trades)
 
@@ -58,16 +58,17 @@ Not judged yet. Results before the locked window don't count.
 
 | Bot | Token | Opened (UTC) | Move | Stake | Why it bought |
 | --- | --- | --- | ---: | ---: | --- |
-| F Bounce Back | Punch | 17 Dec 07:50 | -4.5% | $194.27 | -22% in 24h, selling has stopped, liquidity steady · rug check ok (1/100 risk) |
-| F Bounce Back | HODL | 16 Dec 23:38 | -1.7% | $193.58 | -14% in 24h, selling has stopped, liquidity steady · rug check ok (1/100 risk) |
-| G Big Coin Trend | PUMP | 17 Dec 03:59 | -1.0% | $199.02 | large coin trending: +9% 24h, +9% 6h, near 6h high · rug check ok (1/100 risk) |
-| I Volume Shock | Pnut  | 17 Dec 14:03 | +8.1% | $158.66 | 5m volume 16.6x normal, +3% in 5m, buyers 96 vs 69 · rug check ok (23/100 risk) |
-| J Uptrend Pullback | EPIK | 17 Dec 14:02 | -5.6% | $201.91 | +99% on the day, dipped -2% in 1h, turning up · rug check ok (39/100 risk) |
-| L Flash Dip | Fartcoin  | 17 Dec 12:02 | +3.8% | $199.02 | -8% in 1h on a big coin, selling stopped · rug check ok (1/100 risk) |
-| M Steady Climber | mihao | 17 Dec 10:21 | +3.8% | $187.59 | higher every hour for 4h, +9% total, no jump over 15% · rug check ok (1/100 risk) |
-| N Noob Trader | BEAT | 17 Dec 14:03 | -0.3% | $167.76 | "buy the dip": down 12% today, must be cheap · rug check ok (1/100 risk) |
-| N Noob Trader | HODL | 16 Dec 22:27 | -5.4% | $186.49 | "buy the dip": down 12% today, must be cheap · rug check ok (1/100 risk) |
-| N Noob Trader | TWO | 17 Dec 06:09 | -7.2% | $171.03 | "buy the dip": down 38% today, must be cheap · rug check ok (1/100 risk) |
+| A Volume Leader | Fartcoin  | 17 Dec 14:33 | +0.0% | $199.45 | top-4 by 1h volume, +3% 1h, buys>sells · rug check ok (1/100 risk) |
+| F Bounce Back | Punch | 17 Dec 07:50 | -6.3% | $194.27 | -22% in 24h, selling has stopped, liquidity steady · rug check ok (1/100 risk) |
+| F Bounce Back | HODL | 16 Dec 23:38 | -1.3% | $193.58 | -14% in 24h, selling has stopped, liquidity steady · rug check ok (1/100 risk) |
+| G Big Coin Trend | PUMP | 17 Dec 03:59 | -1.7% | $199.02 | large coin trending: +9% 24h, +9% 6h, near 6h high · rug check ok (1/100 risk) |
+| I Volume Shock | Pnut  | 17 Dec 14:03 | +7.4% | $158.66 | 5m volume 16.6x normal, +3% in 5m, buyers 96 vs 69 · rug check ok (23/100 risk) |
+| J Uptrend Pullback | EPIK | 17 Dec 14:02 | -4.6% | $201.91 | +99% on the day, dipped -2% in 1h, turning up · rug check ok (39/100 risk) |
+| L Flash Dip | Fartcoin  | 17 Dec 12:02 | +3.9% | $199.02 | -8% in 1h on a big coin, selling stopped · rug check ok (1/100 risk) |
+| M Steady Climber | mihao | 17 Dec 10:21 | +3.1% | $187.59 | higher every hour for 4h, +9% total, no jump over 15% · rug check ok (1/100 risk) |
+| N Noob Trader | BEAT | 17 Dec 14:03 | +2.1% | $167.76 | "buy the dip": down 12% today, must be cheap · rug check ok (1/100 risk) |
+| N Noob Trader | HODL | 16 Dec 22:27 | -5.0% | $186.49 | "buy the dip": down 12% today, must be cheap · rug check ok (1/100 risk) |
+| N Noob Trader | TWO | 17 Dec 06:09 | -6.6% | $171.03 | "buy the dip": down 38% today, must be cheap · rug check ok (1/100 risk) |
 
 ## Last 25 closed trades
 

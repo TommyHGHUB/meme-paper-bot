@@ -22,14 +22,28 @@
    "streak": 2
   },
   "C Dip on Runner": {
-   "cash": 743.2999302029186,
+   "cash": 615.3585460325652,
    "cooldown": {
     "3BgwJ8b7b9hHX4sgfZ2KJhv9496CoVfsMK2YePevsBRw": 1797546322,
     "6d9fD5SxvN4DAG4SHQD8pebm8TM6XeSbYezPDjdapump": 1797551721
    },
    "day": 20805,
    "day_start": 838.071039391487,
-   "orders": [],
+   "orders": [
+    {
+     "decided": 1797552352,
+     "meta": {
+      "stop": 0.0114665,
+      "target": 0.015323499999999999
+     },
+     "pair": "Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr",
+     "reason": "16% pullback from 24h high, volume fading, turning up \u00b7 rug check ok (1/100 risk)",
+     "side": "buy",
+     "signal_price": 0.01349,
+     "sym": "CLAUDIA",
+     "usd": 127.94138417035342
+    }
+   ],
    "pause_until": 1797514323,
    "positions": {
     "CbKy3PzQogvsYe5TyBPd2edUYVJrtXf1KXmQE2WGzK9n": {
@@ -41,7 +55,7 @@
      "fee_in": 0.9863136737300563,
      "last_liq": 151512,
      "last_price": 0.00223,
-     "last_seen": 1797552321,
+     "last_seen": 1797552352,
      "meta": {
       "stop": 0.0019482000000000002,
       "target": 0.0030942000000000005
@@ -99,7 +113,7 @@
      "fee_in": 1.703885549804298,
      "last_liq": 921928,
      "last_price": 0.006742,
-     "last_seen": 1797552321,
+     "last_seen": 1797552352,
      "meta": {},
      "opened": 1797527608,
      "peak": 0.00706,
@@ -119,7 +133,7 @@
      "fee_in": 1.113659262934526,
      "last_liq": 151512,
      "last_price": 0.00223,
-     "last_seen": 1797552321,
+     "last_seen": 1797552352,
      "meta": {},
      "opened": 1797548121,
      "peak": 0.002338,
@@ -139,7 +153,7 @@
      "fee_in": 1.703795229049232,
      "last_liq": 275536,
      "last_price": 0.004888,
-     "last_seen": 1797552321,
+     "last_seen": 1797552352,
      "meta": {},
      "opened": 1797522208,
      "peak": 0.005035,
@@ -167,9 +181,9 @@
      "entry_mcap": 89426916,
      "entry_price": 0.08942,
      "fee_in": 1.918925130624745,
-     "last_liq": 2375993,
-     "last_price": 0.09289,
-     "last_seen": 1797552321,
+     "last_liq": 2391276,
+     "last_price": 0.09348,
+     "last_seen": 1797552352,
      "meta": {},
      "opened": 1797520380,
      "peak": 0.09855,
@@ -220,12 +234,12 @@
      "entry_mcap": 68567875,
      "entry_price": 0.06856,
      "fee_in": 1.943797429563218,
-     "last_liq": 3850254,
-     "last_price": 0.06856,
-     "last_seen": 1797552321,
+     "last_liq": 3851557,
+     "last_price": 0.06861,
+     "last_seen": 1797552352,
      "meta": {},
      "opened": 1797552321,
-     "peak": 0.06856,
+     "peak": 0.06861,
      "qty": 2835.1771142987427,
      "reason": "+8% on the day, dipped -2% in 1h, turning up \u00b7 rug check ok (1/100 risk)",
      "signal_price": 0.06805,
@@ -240,9 +254,9 @@
      "entry_mcap": 13012153,
      "entry_price": 0.01375,
      "fee_in": 1.598265215292723,
-     "last_liq": 536159,
-     "last_price": 0.01341,
-     "last_seen": 1797552321,
+     "last_liq": 537726,
+     "last_price": 0.01349,
+     "last_seen": 1797552352,
      "meta": {},
      "opened": 1797540265,
      "peak": 0.01451,
@@ -292,9 +306,9 @@
      "entry_mcap": 93883589,
      "entry_price": 0.09388,
      "fee_in": 1.836971020177096,
-     "last_liq": 2375993,
-     "last_price": 0.09289,
-     "last_seen": 1797552321,
+     "last_liq": 2391276,
+     "last_price": 0.09348,
+     "last_seen": 1797552352,
      "meta": {},
      "opened": 1797530636,
      "peak": 0.09855,
@@ -313,18 +327,7 @@
    "cooldown": {},
    "day": 20805,
    "day_start": 768.5294570606491,
-   "orders": [
-    {
-     "decided": 1797552321,
-     "meta": {},
-     "pair": "9WTHZuyJwCXwxKaunPaowBwv3iFdBGeEuBS9GykLPHmp",
-     "reason": "FOMO: +157%, everyone on TikTok is buying \u00b7 rug check ok (1/100 risk)",
-     "side": "buy",
-     "signal_price": 0.0003824,
-     "sym": "SAKURA ",
-     "usd": 59.438304026642065
-    }
-   ],
+   "orders": [],
    "pause_until": 1797484732,
    "positions": {
     "12y22NrWKkEM7evms59xr8VFcBoLu1aqspmtv77DQXv2": {
@@ -334,9 +337,9 @@
      "entry_mcap": 277229,
      "entry_price": 0.0002781,
      "fee_in": 1.6130499981436432,
-     "last_liq": 53747,
-     "last_price": 0.0002744,
-     "last_seen": 1797552321,
+     "last_liq": 54328,
+     "last_price": 0.0002803,
+     "last_seen": 1797552352,
      "meta": {},
      "opened": 1797516181,
      "peak": 0.0002839,
@@ -347,6 +350,26 @@
      "sym": "BEAT",
      "token": "3yEaiiDXzAsvSkEpoksMH6UPMhoMym1bwDTfqyd4pump"
     },
+    "9WTHZuyJwCXwxKaunPaowBwv3iFdBGeEuBS9GykLPHmp": {
+     "cost": 59.438304026642065,
+     "decided": 1797552321,
+     "entry_liq": 58529,
+     "entry_mcap": 350005,
+     "entry_price": 0.0003889,
+     "fee_in": 0.5715221541023275,
+     "last_liq": 58529,
+     "last_price": 0.0003889,
+     "last_seen": 1797552352,
+     "meta": {},
+     "opened": 1797552352,
+     "peak": 0.0003889,
+     "qty": 146958.64080800398,
+     "reason": "FOMO: +157%, everyone on TikTok is buying \u00b7 rug check ok (1/100 risk)",
+     "signal_price": 0.0003824,
+     "slip_in": 1.7145664623069825,
+     "sym": "SAKURA ",
+     "token": "EWiVNxCqNatzV2paBHyfKUwGLnk7WKs9uZTA5jkTpump"
+    },
     "BUMh6YebpBvAh4by4oTGJUvzQ9CvH6dqPgrZvXFDMwC1": {
      "cost": 163.83458109144624,
      "decided": 1797530636,
@@ -354,9 +377,9 @@
      "entry_mcap": 3033006,
      "entry_price": 0.003033,
      "fee_in": 1.5753325104946754,
-     "last_liq": 206826,
-     "last_price": 0.002747,
-     "last_seen": 1797552321,
+     "last_liq": 207462,
+     "last_price": 0.002764,
+     "last_seen": 1797552352,
      "meta": {},
      "opened": 1797531235,
      "peak": 0.003058,
@@ -381,6 +404,6 @@
    "streak": 1
   }
  },
- "breadth": -2.67,
- "last_run": 1797552321
+ "breadth": -2.64,
+ "last_run": 1797552352
 }
